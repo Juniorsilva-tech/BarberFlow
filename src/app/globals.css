@@ -1,0 +1,63 @@
+@import "../styles/theme.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    background-image:
+      radial-gradient(circle at top, rgba(184, 149, 93, 0.08), transparent 28%),
+      radial-gradient(circle at 85% 12%, rgba(255, 255, 255, 0.035), transparent 22%),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.015), transparent 12rem);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: rgba(184, 149, 93, 0.22);
+    color: rgb(var(--foreground));
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply tracking-tight text-foreground;
+  }
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .surface {
+    @apply border border-white/10 bg-white/5 backdrop-blur-sm;
+  }
+
+  .hairline {
+    @apply border-white/10;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .bg-grid {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+}

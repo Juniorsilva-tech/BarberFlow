@@ -1,0 +1,18 @@
+:root {
+  --background: 18 18 19;
+  --foreground: 241 239 233;
+  --muted: 33 33 35;
+  --muted-foreground: 164 160 151;
+  --card: 24 24 26;
+  --card-foreground: 241 239 233;
+  --border: 56 54 50;
+  --input: 42 40 37;
+  --primary: 184 149 93;
+  --primary-foreground: 20 18 16;
+  --secondary: 31 31 34;
+  --secondary-foreground: 228 225 217;
+  --accent: 217 195 160;
+  --accent-foreground: 20 18 16;
+  --ring: 184 149 93;
+  --radius: 1.25rem;
+}

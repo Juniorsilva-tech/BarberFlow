@@ -1,91 +1,142 @@
 # BarberFlow
 
-BarberFlow é um produto conceito para barbearias sofisticadas, desenhado como um SaaS real com landing page comercial e área interna de operação. O foco do projeto é combinar direção visual editorial, leitura operacional rápida e uma apresentação que pareça comercializável.
+**Sistema web para barbearias com landing page comercial e dashboard administrativo.**
 
-## Visão geral
+O BarberFlow é um projeto front-end construído com **Next.js**, **TypeScript** e **Tailwind CSS** para demonstrar criação de interfaces de produto, organização de componentes, dashboard responsivo e fluxo visual próximo de uma aplicação real.
 
-O projeto foi construído para demonstrar como um sistema para grooming houses pode unir branding, agenda, relacionamento com clientes, portfólio de serviços e métricas em uma interface única. A landing trabalha percepção de valor; o dashboard trabalha utilidade e ritmo de uso diário.
+> Objetivo: mostrar capacidade prática para vagas de **Front-end React Júnior** e **Estágio em Desenvolvimento Web**, com foco em UI, componentização, formulários, dados simulados e organização de aplicação.
 
-## Features
+---
 
-- Landing page com hero editorial, galeria de atmosfera, pricing, depoimentos, FAQ e CTA para WhatsApp
-- Dashboard SaaS com sidebar operacional, métricas, agenda do dia, atividades recentes e gráficos
-- Página de agenda com linha do tempo, status, capacidade e janelas livres
-- Página de clientes com busca, filtros, segmentação e versão mobile em cards
-- Página de serviços com leitura comercial, categoria, duração, preço e pressão de demanda
-- Loading states, estados vazios e motion sutil orientado a UX
+## Links
+
+- **Repositório:** https://github.com/Juniorsilva-tech/BarberFlow
+
+---
+
+## Funcionalidades
+
+### Landing page
+
+- Hero comercial com CTA
+- Seções de serviços, barbeiros, galeria, depoimentos, preços e FAQ
+- Formulário com validação e estados de envio
+- Layout responsivo para desktop e mobile
+- Motion sutil com foco em leitura e usabilidade
+
+### Dashboard
+
+- Sidebar administrativa
+- Métricas principais do negócio
+- Agenda do dia e linha do tempo
+- Clientes com busca, filtros e visualização mobile em cards
+- Serviços com categoria, duração, preço e status
+- Gráficos e cards de operação
+- Loading states e estados vazios
+
+---
 
 ## Stack
 
 - Next.js App Router
 - TypeScript
+- React
 - Tailwind CSS
 - Framer Motion
-- Lucide Icons
 - Recharts
 - React Hook Form
 - Zod
+- Lucide Icons
 - Componentes no padrão shadcn/ui
+
+---
 
 ## Arquitetura
 
-```text
+```txt
 src/
-  app/         rotas App Router e layouts
-  components/  UI base, layout, charts e shared
-  data/        mock data centralizado
-  features/    landing, dashboard, agenda, clientes e serviços
-  hooks/       hooks utilitários
-  lib/         helpers e formatação
-  services/    camada leve para agregações mockadas
-  styles/      tokens e tema
-  types/       contratos de dados
+  app/          rotas, layouts e páginas do App Router
+  components/   componentes compartilhados de UI e layout
+  data/         dados simulados centralizados
+  features/     módulos por domínio: landing, dashboard, agenda, clientes, serviços
+  hooks/        hooks utilitários
+  lib/          helpers e formatações
+  services/     camada leve para agregações de dados mockados
+  styles/       tokens, tema e estilos globais
+  types/        contratos de dados TypeScript
 ```
 
-## Como rodar
+A divisão por `features` deixa o projeto mais fácil de manter e evoluir. A ideia é separar a interface por áreas do produto, em vez de deixar toda a lógica presa em componentes grandes.
 
-```bash
-npm install
-npm run dev
-```
+---
 
-Abra `http://localhost:3000`.
+## Decisões técnicas
+
+- **Next.js App Router** para trabalhar com estrutura moderna de rotas e layouts.
+- **TypeScript** para melhorar leitura dos dados e reduzir erros em componentes.
+- **React Hook Form + Zod** para preparar formulários com validação mais organizada.
+- **Tailwind CSS** para produtividade visual e consistência de espaçamento.
+- **Framer Motion** usado com moderação, sem transformar animação no centro da aplicação.
+- **Camada de dados simulados** centralizada para facilitar futura troca por Supabase/API.
+
+---
 
 ## Scripts
 
 ```bash
+npm install
 npm run dev
 npm run build
-npm run start
 npm run lint
 npm run typecheck
 ```
 
-## Decisões de UX/UI
+Acesse localmente em:
 
-- Visual dark com carvão, grafite e dourado queimado para manter contraste alto sem exagero de efeitos
-- Tipografia display para headlines e sans limpa para UI, reforçando mistura de editorial com software
-- Motion curto e discreto, usado para hierarquia e progressão visual, não como efeito central
-- Dashboard com densidade maior e mobile adaptado para evitar sensação de desktop espremido
-- Landing orientada a percepção comercial, evitando hero genérico, glow excessivo e glassmorphism ornamental
+```txt
+http://localhost:3000
+```
 
-## Status do projeto
+---
 
-- Build de produção passando
-- Lint passando
-- Estrutura pronta para evolução de produto
-- Sem backend real, autenticação real ou integrações externas
+## Status atual
 
-## Roadmap futuro
+- Build de produção configurado
+- Lint e typecheck disponíveis via scripts
+- Interface principal e dashboard implementados
+- Dados simulados centralizados
+- Sem backend real neste momento
+- Sem autenticação real neste momento
 
-- Conectar os módulos a um backend real
-- Adicionar autenticação e permissões por perfil
-- Criar fluxo real de agendamento e disponibilidade
-- Evoluir relatórios com filtros por período, barbeiro e serviço
-- Adicionar onboarding e configurações de marca por unidade
+---
 
-## Aviso honesto
+## Roadmap
 
-- O projeto usa mock data em toda a experiência
-- Não há backend real, Supabase, pagamentos ou automações externas
-- O formulário da landing existe para demonstrar validação e estados de envio, não submissão real
+- Conectar clientes, agenda e serviços ao Supabase
+- Adicionar autenticação com Supabase Auth
+- Criar rotas protegidas para o dashboard
+- Implementar regras reais de conflito de horário
+- Adicionar testes básicos para formulários e regras de dados
+- Configurar CI com build, lint e typecheck
+
+---
+
+## O que este projeto demonstra
+
+- Criação de interface com React/Next.js
+- Organização de componentes e módulos
+- Responsividade e adaptação mobile
+- Dashboard com métricas, cards e gráficos
+- Formulários com validação
+- Capacidade de transformar uma ideia de negócio em aplicação web apresentável
+
+---
+
+## Autor
+
+**Maurício da Conceição Silva Júnior**  
+Front-end React Júnior | Estudante de ADS
+
+- GitHub: https://github.com/Juniorsilva-tech
+- Portfólio: https://mjr-forge-portfolio.vercel.app
+- Email: mauriciojr07052006@gmail.com

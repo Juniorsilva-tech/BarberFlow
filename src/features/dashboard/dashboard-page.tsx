@@ -6,7 +6,8 @@ import { StatCard } from "@/components/shared/stat-card";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
-import { metrics, recentActivity, todayAppointments } from "@/data/mock";
+import { recentActivity, todayAppointments } from "@/data/mock";
+import { getMetricCards } from "@/services/booking-service";
 
 const RevenueChart = dynamic(
   () => import("@/components/charts/revenue-chart").then((mod) => mod.RevenueChart),
@@ -30,6 +31,8 @@ const statusTone = {
 } as const;
 
 export function DashboardPage() {
+  const nextAppointments = todayAppointments.slice(0, 6);
+
   return (
     <div className="space-y-4 sm:space-y-5">
       <section className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_320px]">
@@ -168,7 +171,7 @@ export function DashboardPage() {
       </section>
 
       <section id="metricas" className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
-        {metrics.map((metric) => (
+        {getMetricCards().map((metric) => (
           <StatCard key={metric.title} {...metric} />
         ))}
       </section>
@@ -182,7 +185,9 @@ export function DashboardPage() {
         <Card>
           <CardHeader>
             <CardTitle>Agenda de hoje</CardTitle>
-            <CardDescription>Status por cadeira e leitura rápida de atraso.</CardDescription>
+            <CardDescription>
+              Próximos {nextAppointments.length} de {todayAppointments.length} atendimentos, com status por cadeira.
+            </CardDescription>
           </CardHeader>
           <CardContent className="space-y-3">
             <div className="hidden grid-cols-[110px_minmax(0,1fr)_120px] px-4 text-[11px] uppercase tracking-[0.18em] text-muted-foreground md:grid">
@@ -190,7 +195,7 @@ export function DashboardPage() {
               <span>Cliente e serviço</span>
               <span className="text-right">Status</span>
             </div>
-            {todayAppointments.map((appointment) => (
+            {nextAppointments.map((appointment) => (
               <div
                 key={appointment.id}
                 className="grid gap-3 rounded-[22px] border border-white/8 bg-white/[0.02] p-4 md:grid-cols-[110px_minmax(0,1fr)_120px] md:items-center"

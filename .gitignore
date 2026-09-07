@@ -5,3 +5,5 @@ dist
 *.log
 pnpm-lock.yaml
 yarn.lock
+tsconfig.tsbuildinfo
+coverage

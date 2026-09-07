@@ -95,7 +95,7 @@ export type ClientProfile = {
 export type ServiceCard = {
   name: string;
   category: string;
-  duration: string;
+  durationMinutes: number;
   price: number;
   demand: string;
   description: string;

@@ -1,10 +1,17 @@
-import { Calendar1, Clock3, MapPin, TimerReset } from "lucide-react";
+"use client";
+
+import { useMemo, useState } from "react";
+import { Calendar1, Clock3, MapPin, TimerReset, TriangleAlert } from "lucide-react";
 
 import { EmptyState } from "@/components/shared/empty-state";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { todayAppointments } from "@/data/mock";
-import { getOpenSlots } from "@/services/booking-service";
+import { formatDuration, parseTime } from "@/domain/scheduling";
+import { QuickBookingForm } from "@/features/schedule/quick-booking-form";
+import { getBarbers, getOpenSlots, getScheduleConflicts, getScheduleSummary } from "@/services/booking-service";
+import { formatPercent } from "@/lib/utils";
+import type { Appointment } from "@/types";
 
 const weekDays = [
   { day: "Seg", date: "05" },
@@ -22,8 +29,30 @@ const statusTone = {
   Atrasado: "warning"
 } as const;
 
+const barbers = getBarbers();
+
 export function SchedulePage() {
-  const openSlots = getOpenSlots();
+  const [appointments, setAppointments] = useState<Appointment[]>(todayAppointments);
+
+  const timeline = useMemo(
+    () => [...appointments].sort((a, b) => parseTime(a.time) - parseTime(b.time)),
+    [appointments]
+  );
+  const summary = useMemo(() => getScheduleSummary(appointments), [appointments]);
+  // Próxima janela de 30 min de cada barbeiro, recalculada a cada encaixe.
+  const nextFreeByBarber = useMemo(
+    () =>
+      barbers.map((barber) => ({
+        barber,
+        slot: getOpenSlots({ appointments, durationMinutes: 30, barber, limit: 1 })[0] ?? null
+      })),
+    [appointments]
+  );
+  const conflicts = useMemo(() => getScheduleConflicts(appointments), [appointments]);
+
+  function handleBook(appointment: Appointment) {
+    setAppointments((current) => [...current, appointment]);
+  }
 
   return (
     <div className="space-y-4 sm:space-y-5">
@@ -56,7 +85,7 @@ export function SchedulePage() {
         <Card>
           <CardHeader>
             <CardTitle>Resumo rápido</CardTitle>
-            <CardDescription>Capacidade, ocupação e timing.</CardDescription>
+            <CardDescription>Números calculados a partir da agenda atual.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-3">
             <div className="rounded-[24px] border border-white/8 bg-white/[0.03] p-4">
@@ -64,25 +93,46 @@ export function SchedulePage() {
                 <p className="text-sm text-muted-foreground">Cadeiras em uso</p>
                 <MapPin className="h-4 w-4 text-primary" />
               </div>
-              <p className="mt-2 text-2xl font-semibold">3 de 4</p>
+              <p className="mt-2 text-2xl font-semibold">
+                {summary.chairsInUse} de {summary.chairs}
+              </p>
             </div>
             <div className="rounded-[24px] border border-white/8 bg-white/[0.03] p-4">
               <div className="flex items-center justify-between">
                 <p className="text-sm text-muted-foreground">Duração média</p>
                 <Clock3 className="h-4 w-4 text-primary" />
               </div>
-              <p className="mt-2 text-2xl font-semibold">43 min</p>
+              <p className="mt-2 text-2xl font-semibold">{formatDuration(summary.averageServiceMinutes)}</p>
             </div>
             <div className="rounded-[24px] border border-white/8 bg-white/[0.03] p-4">
               <div className="flex items-center justify-between">
-                <p className="text-sm text-muted-foreground">Pontualidade</p>
+                <p className="text-sm text-muted-foreground">Ocupação do dia</p>
                 <TimerReset className="h-4 w-4 text-primary" />
               </div>
-              <p className="mt-2 text-2xl font-semibold">91%</p>
+              <p className="mt-2 text-2xl font-semibold">{formatPercent(summary.occupancyRate * 100)}</p>
             </div>
           </CardContent>
         </Card>
       </section>
+
+      {conflicts.length > 0 ? (
+        <div role="alert" className="rounded-[24px] border border-rose-500/20 bg-rose-500/10 p-4 text-sm text-rose-200">
+          <p className="flex items-center gap-2 font-medium">
+            <TriangleAlert className="h-4 w-4" />
+            {conflicts.length} choque(s) de agenda detectado(s)
+          </p>
+          <ul className="mt-2 space-y-1 pl-6 [list-style:disc]">
+            {conflicts.map((conflict) => (
+              <li key={`${conflict.resource}-${conflict.appointments.join("-")}`}>
+                {conflict.resource === "barber" ? "Barbeiro" : "Cadeira"} {conflict.value} com dois atendimentos
+                sobrepostos.
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+
+      <QuickBookingForm appointments={appointments} barbers={barbers} onBook={handleBook} />
 
       <section className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_300px]">
         <Card>
@@ -91,7 +141,7 @@ export function SchedulePage() {
             <CardDescription>UX limpa para leitura de sequência e status por atendimento.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-3">
-            {todayAppointments.map((appointment) => (
+            {timeline.map((appointment) => (
               <div
                 key={appointment.id}
                 className="grid gap-4 rounded-[24px] border border-white/8 bg-white/[0.02] p-4 md:grid-cols-[120px_minmax(0,1fr)_120px]"
@@ -119,19 +169,19 @@ export function SchedulePage() {
           <Card>
             <CardHeader>
               <CardTitle>Janelas livres</CardTitle>
-              <CardDescription>Horários prontos para encaixe imediato.</CardDescription>
+              <CardDescription>Próximo encaixe de 30 min por barbeiro.</CardDescription>
             </CardHeader>
             <CardContent className="space-y-3">
-              {openSlots.map((slot) => (
+              {nextFreeByBarber.map(({ barber, slot }) => (
                 <div
-                  key={slot}
+                  key={barber}
                   className="flex items-center justify-between rounded-[22px] border border-white/8 bg-white/[0.02] px-4 py-3"
                 >
                   <div className="flex items-center gap-3">
                     <Calendar1 className="h-4 w-4 text-primary" />
-                    <span>{slot}</span>
+                    <span className="text-sm">{barber}</span>
                   </div>
-                  <Badge variant="gold">Encaixe</Badge>
+                  {slot ? <Badge variant="gold">{slot}</Badge> : <Badge>Lotado</Badge>}
                 </div>
               ))}
             </CardContent>

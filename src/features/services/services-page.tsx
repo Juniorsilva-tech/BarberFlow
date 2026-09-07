@@ -4,6 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { services } from "@/data/mock";
+import { formatDuration } from "@/domain/scheduling";
 import { formatCurrency } from "@/lib/utils";
 
 export function ServicesPage() {
@@ -59,7 +60,7 @@ export function ServicesPage() {
                   <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground">Duração</p>
                   <p className="mt-2 flex items-center gap-2 text-lg font-semibold">
                     <Timer className="h-4 w-4 text-primary" />
-                    {service.duration}
+                    {formatDuration(service.durationMinutes)}
                   </p>
                 </div>
                 <div className="rounded-[20px] border border-white/8 bg-white/[0.02] p-4">

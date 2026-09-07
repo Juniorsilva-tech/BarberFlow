@@ -156,18 +156,13 @@ export const faqItems: FaqItem[] = [
   }
 ];
 
+/** Indicadores estáticos do mês. A ocupação do dia é calculada em `booking-service`. */
 export const metrics: MetricCard[] = [
   {
     title: "Faturamento do mês",
     value: "R$ 48.200",
     delta: "+14%",
     detail: "comparado aos últimos 30 dias"
-  },
-  {
-    title: "Ocupação da agenda",
-    value: "87%",
-    delta: "+6%",
-    detail: "pico entre 18h e 21h"
   },
   {
     title: "Ticket médio",
@@ -212,12 +207,12 @@ export const todayAppointments: Appointment[] = [
   },
   {
     id: "apt-2",
-    client: "Bruno Ferraz",
+    client: "Henrique Prado",
     service: "Corte Premium",
     barber: "Mateus Lima",
-    time: "10:00",
-    endTime: "10:40",
-    status: "Confirmado",
+    time: "09:15",
+    endTime: "09:55",
+    status: "Em atendimento",
     room: "Chair 02"
   },
   {
@@ -225,13 +220,113 @@ export const todayAppointments: Appointment[] = [
     client: "Daniel Moraes",
     service: "Barba Executiva",
     barber: "Caio Teixeira",
-    time: "11:30",
-    endTime: "12:00",
-    status: "Chegando",
+    time: "09:30",
+    endTime: "10:00",
+    status: "Em atendimento",
     room: "Chair 03"
   },
   {
     id: "apt-4",
+    client: "Bruno Ferraz",
+    service: "Corte Premium",
+    barber: "Rafael Costa",
+    time: "10:00",
+    endTime: "10:40",
+    status: "Chegando",
+    room: "Chair 01"
+  },
+  {
+    id: "apt-5",
+    client: "Lucas Mattar",
+    service: "Barba Executiva",
+    barber: "Mateus Lima",
+    time: "10:00",
+    endTime: "10:30",
+    status: "Chegando",
+    room: "Chair 02"
+  },
+  {
+    id: "apt-6",
+    client: "Vinícius Aragão",
+    service: "Corte Premium",
+    barber: "Caio Teixeira",
+    time: "10:10",
+    endTime: "10:50",
+    status: "Confirmado",
+    room: "Chair 03"
+  },
+  {
+    id: "apt-7",
+    client: "João Arcoverde",
+    service: "Combo Signature",
+    barber: "Mateus Lima",
+    time: "10:40",
+    endTime: "11:30",
+    status: "Confirmado",
+    room: "Chair 02"
+  },
+  {
+    id: "apt-8",
+    client: "Eduardo Bastos",
+    service: "Barba Executiva",
+    barber: "Rafael Costa",
+    time: "11:00",
+    endTime: "11:30",
+    status: "Confirmado",
+    room: "Chair 01"
+  },
+  {
+    id: "apt-9",
+    client: "Rodrigo Sampaio",
+    service: "Barba Executiva",
+    barber: "Caio Teixeira",
+    time: "11:30",
+    endTime: "12:00",
+    status: "Confirmado",
+    room: "Chair 03"
+  },
+  {
+    id: "apt-10",
+    client: "Felipe Andrade",
+    service: "Corte Premium",
+    barber: "Mateus Lima",
+    time: "12:00",
+    endTime: "12:40",
+    status: "Confirmado",
+    room: "Chair 02"
+  },
+  {
+    id: "apt-11",
+    client: "Otávio Rangel",
+    service: "Corte Premium",
+    barber: "Rafael Costa",
+    time: "12:30",
+    endTime: "13:10",
+    status: "Confirmado",
+    room: "Chair 01"
+  },
+  {
+    id: "apt-12",
+    client: "Marcelo Duarte",
+    service: "Corte + Pigmentação",
+    barber: "Caio Teixeira",
+    time: "13:00",
+    endTime: "13:50",
+    status: "Confirmado",
+    room: "Chair 03"
+  },
+  {
+    id: "apt-13",
+    client: "André Pontes",
+    service: "Spa Facial Rápido",
+    barber: "Mateus Lima",
+    time: "14:00",
+    endTime: "14:25",
+    status: "Confirmado",
+    room: "Chair 02"
+  },
+  {
+    id: "apt-14",
     client: "Pedro Sena",
     service: "Corte + Pigmentação",
     barber: "Rafael Costa",
@@ -241,7 +336,37 @@ export const todayAppointments: Appointment[] = [
     room: "Chair 01"
   },
   {
-    id: "apt-5",
+    id: "apt-15",
+    client: "Ricardo Vilela",
+    service: "Corte Premium",
+    barber: "Caio Teixeira",
+    time: "14:30",
+    endTime: "15:10",
+    status: "Confirmado",
+    room: "Chair 03"
+  },
+  {
+    id: "apt-16",
+    client: "Leandro Bittencourt",
+    service: "Combo Signature",
+    barber: "Mateus Lima",
+    time: "15:00",
+    endTime: "15:50",
+    status: "Confirmado",
+    room: "Chair 02"
+  },
+  {
+    id: "apt-17",
+    client: "Fábio Queiroz",
+    service: "Corte Premium",
+    barber: "Rafael Costa",
+    time: "15:30",
+    endTime: "16:10",
+    status: "Confirmado",
+    room: "Chair 01"
+  },
+  {
+    id: "apt-18",
     client: "Thiago Paiva",
     service: "Corte Premium",
     barber: "Mateus Lima",
@@ -249,6 +374,56 @@ export const todayAppointments: Appointment[] = [
     endTime: "16:40",
     status: "Confirmado",
     room: "Chair 02"
+  },
+  {
+    id: "apt-19",
+    client: "Igor Salgado",
+    service: "Spa Facial Rápido",
+    barber: "Caio Teixeira",
+    time: "16:00",
+    endTime: "16:25",
+    status: "Confirmado",
+    room: "Chair 04"
+  },
+  {
+    id: "apt-20",
+    client: "Renato Beltrão",
+    service: "Ritual Noivo",
+    barber: "Rafael Costa",
+    time: "17:00",
+    endTime: "18:30",
+    status: "Confirmado",
+    room: "Chair 04"
+  },
+  {
+    id: "apt-21",
+    client: "Murilo Tavares",
+    service: "Combo Signature",
+    barber: "Caio Teixeira",
+    time: "17:00",
+    endTime: "17:50",
+    status: "Confirmado",
+    room: "Chair 03"
+  },
+  {
+    id: "apt-22",
+    client: "Sérgio Antunes",
+    service: "Barba Executiva",
+    barber: "Mateus Lima",
+    time: "18:00",
+    endTime: "18:30",
+    status: "Confirmado",
+    room: "Chair 02"
+  },
+  {
+    id: "apt-23",
+    client: "Caetano Ribas",
+    service: "Corte Premium",
+    barber: "Caio Teixeira",
+    time: "18:30",
+    endTime: "19:10",
+    status: "Confirmado",
+    room: "Chair 03"
   }
 ];
 
@@ -314,7 +489,7 @@ export const services: ServiceCard[] = [
   {
     name: "Corte Premium",
     category: "Cabelo",
-    duration: "40 min",
+    durationMinutes: 40,
     price: 95,
     demand: "Alta",
     description: "Consultoria rápida, corte técnico e finalização com styling limpo."
@@ -322,7 +497,7 @@ export const services: ServiceCard[] = [
   {
     name: "Barba Executiva",
     category: "Barba",
-    duration: "30 min",
+    durationMinutes: 30,
     price: 65,
     demand: "Média",
     description: "Desenho de barba, toalha quente e acabamento de navalha."
@@ -330,7 +505,7 @@ export const services: ServiceCard[] = [
   {
     name: "Combo Signature",
     category: "Combo",
-    duration: "50 min",
+    durationMinutes: 50,
     price: 140,
     demand: "Alta",
     description: "Corte de assinatura + barba executiva em um fluxo otimizado."
@@ -338,7 +513,7 @@ export const services: ServiceCard[] = [
   {
     name: "Corte + Pigmentação",
     category: "Tratamento",
-    duration: "50 min",
+    durationMinutes: 50,
     price: 165,
     demand: "Alta",
     description: "Correção de fios brancos com resultado discreto e natural."
@@ -346,7 +521,7 @@ export const services: ServiceCard[] = [
   {
     name: "Spa Facial Rápido",
     category: "Tratamento",
-    duration: "25 min",
+    durationMinutes: 25,
     price: 75,
     demand: "Baixa",
     description: "Limpeza, hidratação e recuperação de pele para rotina urbana."
@@ -354,7 +529,7 @@ export const services: ServiceCard[] = [
   {
     name: "Ritual Noivo",
     category: "Experiência",
-    duration: "90 min",
+    durationMinutes: 90,
     price: 320,
     demand: "Sob reserva",
     description: "Pacote especial com grooming completo e atendimento reservado."

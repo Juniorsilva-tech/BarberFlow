@@ -17,7 +17,7 @@ import { FadeIn } from "@/components/motion/fade-in";
 import { Logo } from "@/components/shared/logo";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { barbers, faqItems, gallery, heroStats, platformFeatures, pricingTiers, testimonials, todayAppointments } from "@/data/mock";
-import { getDashboardSnapshot } from "@/services/booking-service";
+import { getDashboardSnapshot, getScheduleSummary } from "@/services/booking-service";
 import { SiteHeader } from "@/components/layout/site-header";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -29,6 +29,7 @@ import { LeadForm } from "./lead-form";
 
 export function LandingPage() {
   const snapshot = getDashboardSnapshot();
+  const scheduleSummary = getScheduleSummary();
   const heroBarber = barbers[0];
   const nextAppointments = todayAppointments.slice(0, 3);
 
@@ -42,20 +43,20 @@ export function LandingPage() {
           <div className="grid gap-8 xl:grid-cols-[minmax(0,1.05fr)_minmax(340px,0.95fr)] xl:items-start">
             <FadeIn className="space-y-7">
               <div className="flex flex-wrap items-center gap-3">
-                <Badge variant="gold">Editorial SaaS para grooming houses</Badge>
+                <Badge variant="gold">Projeto de demonstração</Badge>
                 <div className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
-                  agenda, crm e leitura financeira em uma camada só
+                  agenda, clientes e faturamento na mesma tela
                 </div>
               </div>
 
               <div className="space-y-5">
-                <p className="text-xs uppercase tracking-[0.26em] text-muted-foreground">Operação, atmosfera e recorrência</p>
+                <p className="text-xs uppercase tracking-[0.26em] text-muted-foreground">Para barbearias com mais de uma cadeira</p>
                 <h1 className="max-w-4xl font-display text-[4.2rem] uppercase leading-[0.88] sm:text-[5.6rem] lg:text-[7.1rem]">
-                  O sistema de barbearia que parece boutique, não template.
+                  Agenda cheia sem dois clientes na mesma cadeira.
                 </h1>
                 <p className="max-w-2xl text-balance text-base leading-8 text-muted-foreground sm:text-lg lg:text-[1.15rem]">
-                  Agenda, clientes, serviços e indicadores organizados com linguagem editorial, leitura operacional rápida e
-                  acabamento visual pronto para apresentação comercial.
+                  O BarberFlow calcula as janelas livres de cada barbeiro, recusa encaixe que conflita com outro atendimento
+                  e mostra ocupação, receita prevista e ticket médio do dia a partir da própria agenda.
                 </p>
               </div>
 
@@ -68,7 +69,7 @@ export function LandingPage() {
                 </a>
                 <Link href="/dashboard">
                   <Button variant="secondary" size="lg" className="w-full sm:w-auto">
-                    Explorar dashboard
+                    Ver o dashboard
                     <ArrowRight className="h-4 w-4" />
                   </Button>
                 </Link>
@@ -87,9 +88,9 @@ export function LandingPage() {
                     ))}
                   </div>
                   <div className="rounded-[22px] border border-primary/15 bg-primary/8 p-4">
-                    <p className="text-[11px] uppercase tracking-[0.18em] text-primary">Leitura curta</p>
+                    <p className="text-[11px] uppercase tracking-[0.18em] text-primary">Destaque da semana</p>
                     <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                      Sexta concentra o melhor ticket do ciclo. O turno da noite puxa margem por mix de corte e barba.
+                      Sexta é o dia de maior ticket. À noite, a combinação de corte e barba puxa a margem para cima.
                     </p>
                   </div>
                 </CardContent>
@@ -102,8 +103,8 @@ export function LandingPage() {
                   <CardHeader className="pb-4">
                     <div className="flex items-center justify-between">
                       <div>
-                        <CardTitle className="text-xl">Brief de operação</CardTitle>
-                        <CardDescription>Decisão rápida para o turno de hoje.</CardDescription>
+                        <CardTitle className="text-xl">Resumo de hoje</CardTitle>
+                        <CardDescription>Como o dia está agora.</CardDescription>
                       </div>
                       <div className="rounded-full border border-white/10 bg-white/[0.04] p-2 text-primary">
                         <Sparkles className="h-4 w-4" />
@@ -112,15 +113,19 @@ export function LandingPage() {
                   </CardHeader>
                   <CardContent className="space-y-3">
                     <div className="rounded-[22px] border border-white/8 bg-white/[0.02] p-4">
-                      <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground">Atendimentos confirmados</p>
+                      <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground">Atendimentos no dia</p>
                       <CountUp value={snapshot.appointmentsToday} className="mt-2 block text-3xl font-semibold" />
                     </div>
                     <div className="rounded-[22px] border border-white/8 bg-white/[0.02] p-4">
-                      <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground">Clientes ativos</p>
-                      <CountUp value={snapshot.activeClients} className="mt-2 block text-3xl font-semibold" />
+                      <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground">Ocupação da agenda</p>
+                      <CountUp
+                        value={Math.round(scheduleSummary.occupancyRate * 100)}
+                        format="percent"
+                        className="mt-2 block text-3xl font-semibold"
+                      />
                     </div>
                     <div className="rounded-[22px] border border-primary/15 bg-primary/8 p-4">
-                      <p className="text-xs uppercase tracking-[0.18em] text-primary">Faturamento projetado</p>
+                      <p className="text-xs uppercase tracking-[0.18em] text-primary">Receita prevista do mês</p>
                       <CountUp value={48200} format="compactCurrency" className="mt-2 block text-3xl font-semibold" />
                     </div>
                   </CardContent>
@@ -133,12 +138,12 @@ export function LandingPage() {
                         <Quote className="h-4 w-4" />
                       </div>
                       <p className="text-sm leading-6 text-muted-foreground">
-                        &quot;A interface vende disciplina operacional logo no primeiro olhar.&quot;
+                        &quot;Parei de descobrir horário furado quando o cliente já estava na porta.&quot;
                       </p>
                     </div>
                     <div>
                       <p className="font-medium">Henrique Prado</p>
-                      <p className="text-sm text-muted-foreground">Northline Barber Club</p>
+                      <p className="text-sm text-muted-foreground">Northline Barber Club · personagem fictício</p>
                     </div>
                   </CardContent>
                 </Card>
@@ -157,8 +162,8 @@ export function LandingPage() {
                   <div className="absolute inset-0 bg-gradient-to-t from-background via-background/30 to-transparent" />
                   <div className="absolute inset-x-0 bottom-0 space-y-4 p-5">
                     <div className="flex items-center gap-2">
-                      <Badge variant="gold">Chair 01</Badge>
-                      <Badge variant="default">Master barber</Badge>
+                      <Badge variant="gold">Cadeira 01</Badge>
+                      <Badge variant="default">Barbeiro-chefe</Badge>
                     </div>
                     <div>
                       <p className="text-3xl font-semibold">{heroBarber.name}</p>
@@ -168,9 +173,9 @@ export function LandingPage() {
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2">
                           <CalendarClock className="h-4 w-4 text-primary" />
-                          <p className="text-sm">Agenda do turno</p>
+                          <p className="text-sm">Próximos horários</p>
                         </div>
-                        <span className="text-xs uppercase tracking-[0.16em] text-muted-foreground">em fluxo</span>
+                        <span className="text-xs uppercase tracking-[0.16em] text-muted-foreground">hoje</span>
                       </div>
                       {nextAppointments.map((appointment) => (
                         <div
@@ -180,7 +185,7 @@ export function LandingPage() {
                           <span className="tabular-nums text-foreground">{appointment.time}</span>
                           <span className="truncate">{appointment.service}</span>
                           <span className="text-[10px] uppercase tracking-[0.14em]">
-                            {appointment.room.replace("Chair ", "C")}
+                            {appointment.room.replace("Cadeira ", "C")}
                           </span>
                         </div>
                       ))}
@@ -195,8 +200,8 @@ export function LandingPage() {
         <section id="produto" className="shell space-y-10 py-16 sm:py-18 lg:py-20">
           <SectionHeading
             eyebrow="Produto"
-            title="Camadas de produto com leitura comercial e densidade útil"
-            description="Sem hero clichê ou dashboard decorativo. Cada bloco foi pensado para sugerir valor percebido, controle operacional e uma identidade de marca mais sóbria."
+            title="O que o BarberFlow resolve no dia a dia"
+            description="Três coisas que travam uma barbearia com mais de uma cadeira: agenda furada, cliente que some sem ninguém perceber e decisão tomada no achismo."
           />
           <div className="grid gap-4 lg:grid-cols-3">
             {platformFeatures.map((feature, index) => (
@@ -224,8 +229,8 @@ export function LandingPage() {
         <section id="barbeiros" className="shell space-y-10 py-16 sm:py-18 lg:py-20">
           <SectionHeading
             eyebrow="Equipe"
-            title="Barbeiros apresentados como parte da experiência"
-            description="Cartões editoriais com foco em credibilidade, especialidade e consistência visual para valorizar o serviço."
+            title="Quem está na cadeira"
+            description="Cada barbeiro tem especialidade, tempo de casa e agenda própria. É por barbeiro que o sistema calcula conflito e janela livre."
           />
           <div className="grid gap-5 lg:grid-cols-3">
             {barbers.map((barber, index) => (
@@ -258,8 +263,8 @@ export function LandingPage() {
         <section className="shell space-y-10 py-16 sm:py-18 lg:py-20">
           <SectionHeading
             eyebrow="Galeria"
-            title="Marca, atmosfera e ritual de execução"
-            description="A galeria foi reorganizada para parecer parte do posicionamento do produto, não um bloco genérico de imagens."
+            title="Como é o atendimento"
+            description="Da recepção à saída do cliente, o mesmo padrão em cada cadeira."
           />
           <div className="grid gap-4 lg:grid-cols-[1.2fr_0.8fr]">
             <FadeIn className="grid gap-4 md:grid-cols-2 lg:grid-cols-[1.05fr_0.95fr]">
@@ -303,32 +308,32 @@ export function LandingPage() {
               <Card className="h-full overflow-hidden">
                 <CardHeader className="gap-4">
                   <Badge variant="gold" className="w-fit">
-                    Atmosfera de marca
+                    Padrão de atendimento
                   </Badge>
                   <CardTitle className="text-[1.9rem] leading-tight">
-                    Uma barbearia boutique precisa vender ritmo, acabamento e presença.
+                    O cliente volta pelo atendimento. Você volta pela agenda organizada.
                   </CardTitle>
                   <CardDescription>
-                    O BarberFlow combina dados e contexto visual para que a percepção de valor apareça tanto na landing quanto
-                    no produto.
+                    Enquanto a equipe cuida da cadeira, o sistema cuida do que costuma escapar: horário batendo, cliente
+                    sumido e conta do dia.
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-3">
                   <div className="flex items-start gap-3 rounded-[22px] border border-white/8 bg-white/[0.02] p-4">
                     <Sparkles className="mt-1 h-4 w-4 shrink-0 text-primary" />
                     <div>
-                      <p className="font-medium">Direção visual controlada</p>
+                      <p className="font-medium">Mesmo padrão em toda cadeira</p>
                       <p className="mt-1 text-sm leading-6 text-muted-foreground">
-                        Contraste sóbrio, calor no dourado e poucos efeitos para preservar sofisticação.
+                        Duração e preço de cada serviço são fixos no cadastro, então a agenda reserva sempre o mesmo tempo.
                       </p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3 rounded-[22px] border border-white/8 bg-white/[0.02] p-4">
                     <Users2 className="mt-1 h-4 w-4 shrink-0 text-primary" />
                     <div>
-                      <p className="font-medium">Leitura pensada para decisão</p>
+                      <p className="font-medium">Conta do dia sem planilha</p>
                       <p className="mt-1 text-sm leading-6 text-muted-foreground">
-                        Métricas, agenda e clientes aparecem em camadas claras para evitar a sensação de template.
+                        Receita prevista, ticket médio e carga de cada barbeiro saem prontos dos atendimentos marcados.
                       </p>
                     </div>
                   </div>
@@ -341,8 +346,8 @@ export function LandingPage() {
         <section className="shell space-y-10 py-16 sm:py-18 lg:py-20">
           <SectionHeading
             eyebrow="Depoimentos"
-            title="Confiança traduzida em linguagem de negócio"
-            description="Prova social com tom profissional, voltada a donos de barbearias que entendem posicionamento e operação."
+            title="O que dizem os donos"
+            description="Depoimentos fictícios, escritos para ilustrar o cenário desta demonstração."
           />
           <div className="grid gap-5 lg:grid-cols-3">
             {testimonials.map((testimonial, index) => (
@@ -374,8 +379,8 @@ export function LandingPage() {
         <section id="pricing" className="shell space-y-10 py-16 sm:py-18 lg:py-20">
           <SectionHeading
             eyebrow="Planos"
-            title="Precificação com cara de software refinado"
-            description="Faixas pensadas para comunicar escala, sofisticação e margem sem cair em layout genérico de tabela."
+            title="Planos"
+            description="Valores ilustrativos deste cenário de demonstração: não há cobrança nem contratação neste projeto."
             align="center"
           />
           <div className="grid gap-5 lg:grid-cols-3">
@@ -411,8 +416,8 @@ export function LandingPage() {
           <FadeIn className="space-y-6">
             <SectionHeading
               eyebrow="CTA"
-              title="Transforme atendimento de alto padrão em gestão consistente"
-              description="Use o fluxo abaixo para demonstrar captação de lead com validação refinada e CTA direto para WhatsApp."
+              title="Quer ver funcionando na sua barbearia?"
+              description="Deixe seu contato ou chame no WhatsApp. O formulário abaixo valida os campos, mas não envia nada: é uma demonstração."
             />
             <Card className="overflow-hidden">
               <CardContent className="grid gap-4 p-5 sm:grid-cols-2 sm:p-6">
@@ -438,7 +443,7 @@ export function LandingPage() {
                   </div>
                   <p className="mt-2 text-xl font-semibold">Entrar no dashboard</p>
                   <p className="mt-3 text-sm leading-6 text-muted-foreground">
-                    Acesse agenda, clientes, serviços e métricas com leitura de SaaS real para operação de barbearia.
+                    Veja a agenda do dia, a ficha dos clientes e os números do turno funcionando de verdade.
                   </p>
                 </Link>
               </CardContent>
@@ -453,8 +458,8 @@ export function LandingPage() {
         <section id="faq" className="shell space-y-10 py-16 sm:py-18 lg:py-20">
           <SectionHeading
             eyebrow="FAQ"
-            title="Perguntas comuns, respostas limpas"
-            description="Blocos compactos para reduzir fricção e reforçar a maturidade do projeto."
+            title="Perguntas frequentes"
+            description="O que costumam perguntar sobre o estágio e o alcance deste projeto."
           />
           <div className="grid gap-4 lg:grid-cols-2">
             {faqItems.map((item, index) => (
@@ -476,8 +481,8 @@ export function LandingPage() {
           <div className="space-y-4">
             <Logo />
             <p className="max-w-xl text-sm leading-7 text-muted-foreground">
-              Produto conceitual para barbearias sofisticadas com landing page comercial, leitura editorial e dashboard SaaS
-              de operação.
+              Projeto de portfólio: uma barbearia fictícia com agenda, clientes, serviços e indicadores. As regras de
+              agendamento são reais e testadas; os dados são simulados.
             </p>
           </div>
           <div className="grid gap-6 sm:grid-cols-2">

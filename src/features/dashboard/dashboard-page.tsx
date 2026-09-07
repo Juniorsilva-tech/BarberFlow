@@ -53,28 +53,28 @@ export function DashboardPage() {
     {
       label: "Agendamentos",
       value: String(todayAppointments.length),
-      detail: `entre ${businessHours.opensAt} e ${businessHours.closesAt}`
+      detail: `das ${businessHours.opensAt} às ${businessHours.closesAt}`
     },
     {
       label: "Receita prevista",
       value: formatCompactCurrency(revenue.total),
-      detail: "soma dos serviços do dia"
+      detail: "somando o preço de cada serviço"
     },
     {
       label: "Ticket médio",
       value: formatCurrency(revenue.averageTicket),
-      detail: "por atendimento agendado"
+      detail: "por cliente atendido"
     },
     {
       label: "Ocupação",
       value: formatPercent(summary.occupancyRate * 100),
-      detail: `${summary.barbersOnDuty} barbeiros no turno`
+      detail: `${summary.barbersOnDuty} barbeiros na escala`
     }
   ];
 
   const rhythm = [
-    { label: "Em atendimento agora", value: String(pulse.inService), icon: Clock3 },
-    { label: "Chegando", value: String(pulse.arriving), icon: UsersRound },
+    { label: "Na cadeira agora", value: String(pulse.inService), icon: Clock3 },
+    { label: "A caminho", value: String(pulse.arriving), icon: UsersRound },
     { label: "Cadeiras em uso", value: `${summary.chairsInUse} de ${summary.chairs}`, icon: CalendarClock },
     { label: "Duração média", value: formatDuration(summary.averageServiceMinutes), icon: Activity }
   ];
@@ -97,11 +97,11 @@ export function DashboardPage() {
 
             <div className="space-y-3">
               <h1 className="text-balance font-display text-[2.9rem] uppercase leading-[0.92] sm:text-[3.8rem]">
-                Controle o turno inteiro sem perder legibilidade.
+                O que está acontecendo no salão agora.
               </h1>
               <p className="max-w-2xl text-sm leading-7 text-muted-foreground sm:text-base">
-                O dashboard prioriza densidade útil, leitura rápida e contraste elegante para quem opera cadeira, agenda e
-                recorrência o dia inteiro.
+                Ocupação, receita prevista e carga de cada barbeiro saem dos atendimentos de hoje. Nenhum número aqui foi
+                digitado à mão.
               </p>
             </div>
 
@@ -146,7 +146,7 @@ export function DashboardPage() {
           <Card>
             <CardHeader className="pb-3">
               <CardTitle>Ritmo do dia</CardTitle>
-              <CardDescription>Capacidade e status calculados a partir da agenda.</CardDescription>
+              <CardDescription>Contagem tirada dos atendimentos de hoje.</CardDescription>
             </CardHeader>
             <CardContent className="grid grid-cols-2 gap-3">
               {rhythm.map((item) => (
@@ -168,9 +168,9 @@ export function DashboardPage() {
             <CardContent className="p-5">
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <p className="text-sm text-primary">Barbeiro destaque</p>
+                  <p className="text-sm text-primary">Barbeiro do dia</p>
                   <p className="mt-2 text-2xl font-semibold">{topBarber.name}</p>
-                  <p className="mt-1 text-sm text-muted-foreground">{topBarber.count} atendimentos no turno</p>
+                  <p className="mt-1 text-sm text-muted-foreground">{topBarber.count} atendimentos hoje</p>
                 </div>
                 <div className="rounded-full border border-white/10 bg-background/60 p-3 text-primary">
                   <Crown className="h-5 w-5" />
@@ -178,7 +178,7 @@ export function DashboardPage() {
               </div>
               <div className="mt-5 space-y-3">
                 <div className="flex items-center justify-between text-sm">
-                  <span className="text-muted-foreground">Receita no turno</span>
+                  <span className="text-muted-foreground">Receita do dia</span>
                   <span className="tabular-nums">{formatCurrency(topBarber.revenue)}</span>
                 </div>
                 <div className="flex items-center justify-between text-sm">
@@ -186,7 +186,7 @@ export function DashboardPage() {
                   <span className="tabular-nums">{formatCurrency(topBarber.averageTicket)}</span>
                 </div>
                 <div className="flex items-center justify-between text-sm">
-                  <span className="text-muted-foreground">Tempo em cadeira</span>
+                  <span className="text-muted-foreground">Tempo ocupado</span>
                   <span className="tabular-nums">{formatDuration(topBarber.minutes)}</span>
                 </div>
               </div>
@@ -196,14 +196,14 @@ export function DashboardPage() {
           <Card className="bg-white/[0.02]">
             <CardContent className="space-y-3 p-5">
               <div className="flex items-center justify-between">
-                <p className="text-sm font-medium">Ações do turno</p>
+                <p className="text-sm font-medium">O que fazer hoje</p>
                 <AlertCircle className="h-4 w-4 text-primary" />
               </div>
               <div className="rounded-[18px] border border-white/8 bg-background/50 p-3 text-sm text-muted-foreground">
-                Reativar Bruno Ferraz após 18h para preencher janela de quarta.
+                Ligar para Bruno Ferraz depois das 18h: ele não vem há dois meses e quarta está vazia.
               </div>
               <div className="rounded-[18px] border border-white/8 bg-background/50 p-3 text-sm text-muted-foreground">
-                Sugerir upgrade de barba executiva para 4 clientes com ticket acima de R$ 110.
+                Oferecer barba executiva a quem já gasta acima de R$ 110 por visita.
               </div>
             </CardContent>
           </Card>
@@ -224,7 +224,7 @@ export function DashboardPage() {
       <section className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_360px]">
         <Card>
           <CardHeader>
-            <CardTitle>Agenda de hoje</CardTitle>
+            <CardTitle>Próximos atendimentos</CardTitle>
             <CardDescription>
               Próximos {nextAppointments.length} de {todayAppointments.length} atendimentos, com status por cadeira.
             </CardDescription>
@@ -263,8 +263,8 @@ export function DashboardPage() {
         <div className="space-y-4">
           <Card>
             <CardHeader>
-              <CardTitle>Atividade recente</CardTitle>
-              <CardDescription>Eventos operacionais com valor para decisão.</CardDescription>
+              <CardTitle>Últimas horas</CardTitle>
+              <CardDescription>O que mudou na operação hoje.</CardDescription>
             </CardHeader>
             <CardContent className="space-y-3">
               {recentActivity.map((item) => (
@@ -284,14 +284,14 @@ export function DashboardPage() {
 
           <EmptyState
             icon={Sparkles}
-            title="Nenhum alerta crítico aberto"
-            description="A operação está dentro do planejado. Este estado vazio evita ruído e reforça clareza visual."
+            title="Nenhum alerta aberto"
+            description="Cadeira parada, atraso acumulado ou queda de receita apareceriam aqui."
           />
 
           <Card>
             <CardHeader>
-              <CardTitle>Mix com melhor saída</CardTitle>
-              <CardDescription>Serviços puxando fila e margem no mesmo turno.</CardDescription>
+              <CardTitle>Serviços que mais saem</CardTitle>
+              <CardDescription>Participação de cada serviço na receita prevista.</CardDescription>
             </CardHeader>
             <CardContent className="space-y-3">
               <div className="flex items-center justify-between rounded-[20px] border border-white/8 bg-white/[0.02] p-3">

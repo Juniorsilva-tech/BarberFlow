@@ -13,7 +13,7 @@ export function ServiceMixChart() {
         <div className="flex items-center justify-between">
           <div>
             <CardTitle>Mix de serviços</CardTitle>
-            <CardDescription>O que mais move receita e frequência de retorno.</CardDescription>
+            <CardDescription>Quanto cada serviço representa do faturamento.</CardDescription>
           </div>
           <div className="rounded-full border border-white/10 bg-white/[0.04] p-2 text-primary">
             <PieIcon className="h-4 w-4" />

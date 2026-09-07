@@ -18,8 +18,9 @@ const displayFont = Bebas_Neue({
 });
 
 export const metadata: Metadata = {
-  title: "BarberFlow",
-  description: "Sistema refinado para barbearias modernas com landing page editorial e dashboard operacional."
+  title: "BarberFlow — agenda e operação de barbearia",
+  description:
+    "Projeto de demonstração: agenda com bloqueio de conflito, ficha de cliente e indicadores do dia calculados a partir dos atendimentos."
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {

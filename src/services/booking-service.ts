@@ -131,7 +131,7 @@ export function getBarbers(appointments: Appointment[] = todayAppointments): str
 }
 
 export function getRooms(): string[] {
-  return Array.from({ length: CHAIRS }, (_, index) => `Chair ${String(index + 1).padStart(2, "0")}`);
+  return Array.from({ length: CHAIRS }, (_, index) => `Cadeira ${String(index + 1).padStart(2, "0")}`);
 }
 
 export function getDashboardSnapshot() {

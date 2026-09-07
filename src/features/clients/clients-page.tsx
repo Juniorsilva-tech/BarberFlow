@@ -42,8 +42,8 @@ export function ClientsPage() {
             <Badge variant="gold" className="w-fit">
               Clientes
             </Badge>
-            <CardTitle className="text-[3rem] font-display uppercase leading-none sm:text-4xl">Relacionamento tratado como sistema</CardTitle>
-            <CardDescription>Busca, filtros, status e valor por cliente em uma tabela leve e clara.</CardDescription>
+            <CardTitle className="text-[3rem] font-display uppercase leading-none sm:text-4xl">Todo cliente com histórico à mão</CardTitle>
+            <CardDescription>Busque por nome ou serviço favorito e filtre por status.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="relative">
@@ -76,8 +76,8 @@ export function ClientsPage() {
 
         <Card>
           <CardHeader>
-            <CardTitle>Segmentação</CardTitle>
-            <CardDescription>Leitura rápida de valor e comportamento.</CardDescription>
+            <CardTitle>Como está a base</CardTitle>
+            <CardDescription>Quem volta, quanto gasta e com que frequência.</CardDescription>
           </CardHeader>
           <CardContent className="grid gap-3 sm:grid-cols-3 xl:grid-cols-1">
             <div className="rounded-[22px] border border-white/8 bg-white/[0.03] p-4">

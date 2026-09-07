@@ -19,10 +19,10 @@ type QuickBookingFormProps = {
   onBook: (appointment: Appointment) => void;
 };
 
-type Feedback =
-  | { type: "success"; message: string }
-  | { type: "error"; messages: string[] }
-  | null;
+type FieldErrors = {
+  client?: string;
+  time?: string;
+};
 
 const rooms = getRooms();
 
@@ -33,7 +33,11 @@ export function QuickBookingForm({ appointments, barbers, onBook }: QuickBooking
   const [barber, setBarber] = useState(barbers[0]);
   const [room, setRoom] = useState(rooms[0]);
   const [time, setTime] = useState("");
-  const [feedback, setFeedback] = useState<Feedback>(null);
+  // Erro de campo fica junto do campo; conflito de agenda vai para o bloco
+  // final, porque depende de barbeiro, cadeira e horário ao mesmo tempo.
+  const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
+  const [conflicts, setConflicts] = useState<string[]>([]);
+  const [success, setSuccess] = useState<string | null>(null);
 
   const durationMinutes = getServiceDuration(service);
 
@@ -46,21 +50,29 @@ export function QuickBookingForm({ appointments, barbers, onBook }: QuickBooking
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    setSuccess(null);
+
+    const errors: FieldErrors = {};
 
     if (client.trim().length < 3) {
-      setFeedback({ type: "error", messages: ["Informe o nome do cliente (mínimo 3 caracteres)."] });
-      return;
+      errors.client = "Escreva o nome do cliente, com pelo menos 3 letras.";
     }
 
     if (!time) {
-      setFeedback({ type: "error", messages: ["Escolha um horário ou uma das janelas livres sugeridas."] });
+      errors.time = "Escolha um horário ou toque em um dos horários livres acima.";
+    }
+
+    if (errors.client || errors.time) {
+      setFieldErrors(errors);
+      setConflicts([]);
       return;
     }
 
     const result = checkBooking({ time, durationMinutes, barber, room }, appointments);
 
     if (!result.ok) {
-      setFeedback({ type: "error", messages: result.issues.map((issue) => issue.message) });
+      setFieldErrors({});
+      setConflicts(result.issues.map((issue) => issue.message));
       return;
     }
 
@@ -75,10 +87,9 @@ export function QuickBookingForm({ appointments, barbers, onBook }: QuickBooking
       room
     });
 
-    setFeedback({
-      type: "success",
-      message: `Encaixe confirmado para ${client.trim()}: ${time} às ${result.endTime}, ${room}.`
-    });
+    setFieldErrors({});
+    setConflicts([]);
+    setSuccess(`${client.trim()} marcado das ${time} às ${result.endTime} na ${room}, com ${barber}.`);
     setClient("");
     setTime("");
   }
@@ -89,10 +100,10 @@ export function QuickBookingForm({ appointments, barbers, onBook }: QuickBooking
         <Badge variant="gold" className="w-fit">
           Encaixe
         </Badge>
-        <CardTitle>Novo agendamento</CardTitle>
+        <CardTitle>Encaixar cliente</CardTitle>
         <CardDescription>
-          As janelas livres e os bloqueios saem das regras de agenda: expediente das {businessHours.opensAt} às{" "}
-          {businessHours.closesAt}, sem dois atendimentos no mesmo barbeiro ou na mesma cadeira.
+          Atendemos das {businessHours.opensAt} às {businessHours.closesAt}. O mesmo barbeiro e a mesma cadeira não podem
+          receber dois clientes ao mesmo tempo — o sistema recusa e diz o porquê.
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -108,7 +119,14 @@ export function QuickBookingForm({ appointments, barbers, onBook }: QuickBooking
                 onChange={(event) => setClient(event.target.value)}
                 placeholder="Nome do cliente"
                 autoComplete="off"
+                aria-invalid={fieldErrors.client ? true : undefined}
+                aria-describedby={fieldErrors.client ? `${fieldId}-client-erro` : undefined}
               />
+              {fieldErrors.client ? (
+                <p id={`${fieldId}-client-erro`} className="text-xs text-rose-300">
+                  {fieldErrors.client}
+                </p>
+              ) : null}
             </div>
             <div className="space-y-2">
               <label className="text-xs uppercase tracking-[0.18em] text-muted-foreground" htmlFor={`${fieldId}-service`}>
@@ -164,7 +182,7 @@ export function QuickBookingForm({ appointments, barbers, onBook }: QuickBooking
 
           <div className="space-y-2">
             <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground">
-              Janelas livres para {formatDuration(durationMinutes)}
+              Horários livres para {formatDuration(durationMinutes)}
             </p>
             {suggestions.length > 0 ? (
               <div className="flex flex-wrap gap-2">
@@ -186,7 +204,7 @@ export function QuickBookingForm({ appointments, barbers, onBook }: QuickBooking
               </div>
             ) : (
               <p className="text-sm text-muted-foreground">
-                Sem janela livre para {barber} com essa duração. Troque o barbeiro ou reduza o serviço.
+                {barber} não tem mais janela desse tamanho hoje. Escolha outro barbeiro ou um serviço mais curto.
               </p>
             )}
           </div>
@@ -202,35 +220,42 @@ export function QuickBookingForm({ appointments, barbers, onBook }: QuickBooking
                 step={600}
                 value={time}
                 onChange={(event) => setTime(event.target.value)}
+                aria-invalid={fieldErrors.time ? true : undefined}
+                aria-describedby={fieldErrors.time ? `${fieldId}-time-erro` : undefined}
               />
+              {fieldErrors.time ? (
+                <p id={`${fieldId}-time-erro`} className="text-xs text-rose-300">
+                  {fieldErrors.time}
+                </p>
+              ) : null}
             </div>
             <Button type="submit" className="w-full sm:w-auto">
               <CalendarPlus className="h-4 w-4" />
-              Confirmar encaixe
+              Confirmar horário
             </Button>
           </div>
 
-          {feedback?.type === "error" ? (
+          {conflicts.length > 0 ? (
             <div role="alert" className="rounded-[22px] border border-rose-500/20 bg-rose-500/10 p-4 text-sm text-rose-200">
               <p className="flex items-center gap-2 font-medium">
                 <CircleAlert className="h-4 w-4" />
-                Encaixe bloqueado
+                Não dá para marcar assim
               </p>
               <ul className="mt-2 space-y-1 pl-6 [list-style:disc]">
-                {feedback.messages.map((message) => (
+                {conflicts.map((message) => (
                   <li key={message}>{message}</li>
                 ))}
               </ul>
             </div>
           ) : null}
 
-          {feedback?.type === "success" ? (
+          {success ? (
             <p
               role="status"
               className="flex items-center gap-2 rounded-[22px] border border-emerald-500/20 bg-emerald-500/10 p-4 text-sm text-emerald-200"
             >
               <Sparkles className="h-4 w-4" />
-              {feedback.message}
+              {success}
             </p>
           ) : null}
         </form>

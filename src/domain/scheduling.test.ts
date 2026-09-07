@@ -18,7 +18,7 @@ import {
 function slot(overrides: Partial<ScheduledSlot> & Pick<ScheduledSlot, "id" | "time" | "endTime">): ScheduledSlot {
   return {
     barber: "Rafael Costa",
-    room: "Chair 01",
+    room: "Cadeira 01",
     ...overrides
   };
 }
@@ -63,7 +63,7 @@ describe("rangesOverlap", () => {
 describe("findConflicts", () => {
   const base = [
     slot({ id: "apt-1", time: "09:00", endTime: "09:50" }),
-    slot({ id: "apt-2", time: "10:00", endTime: "10:40", barber: "Mateus Lima", room: "Chair 02" })
+    slot({ id: "apt-2", time: "10:00", endTime: "10:40", barber: "Mateus Lima", room: "Cadeira 02" })
   ];
 
   it("não acusa conflito em agenda saudável", () => {
@@ -73,7 +73,7 @@ describe("findConflicts", () => {
   it("acusa o mesmo barbeiro em dois lugares", () => {
     const conflicts = findConflicts([
       ...base,
-      slot({ id: "apt-3", time: "09:30", endTime: "10:10", room: "Chair 03" })
+      slot({ id: "apt-3", time: "09:30", endTime: "10:10", room: "Cadeira 03" })
     ]);
 
     expect(conflicts).toEqual([
@@ -84,11 +84,11 @@ describe("findConflicts", () => {
   it("acusa cadeira dupla mesmo com barbeiros diferentes", () => {
     const conflicts = findConflicts([
       ...base,
-      slot({ id: "apt-3", time: "10:20", endTime: "11:00", barber: "Caio Teixeira", room: "Chair 02" })
+      slot({ id: "apt-3", time: "10:20", endTime: "11:00", barber: "Caio Teixeira", room: "Cadeira 02" })
     ]);
 
     expect(conflicts).toEqual([
-      { resource: "room", value: "Chair 02", appointments: ["apt-2", "apt-3"] }
+      { resource: "room", value: "Cadeira 02", appointments: ["apt-2", "apt-3"] }
     ]);
   });
 
@@ -169,8 +169,8 @@ describe("findAvailableSlots", () => {
 
   it("usa a capacidade de cadeiras quando não há filtro de recurso", () => {
     const paralelos = [
-      slot({ id: "apt-1", time: "09:00", endTime: "10:00", room: "Chair 01" }),
-      slot({ id: "apt-2", time: "09:00", endTime: "10:00", barber: "Mateus Lima", room: "Chair 02" })
+      slot({ id: "apt-1", time: "09:00", endTime: "10:00", room: "Cadeira 01" }),
+      slot({ id: "apt-2", time: "09:00", endTime: "10:00", barber: "Mateus Lima", room: "Cadeira 02" })
     ];
 
     const comDuasCadeiras = findAvailableSlots({
@@ -227,12 +227,12 @@ describe("findAvailableSlots", () => {
 describe("validateBooking", () => {
   const slots = [
     slot({ id: "apt-1", time: "09:00", endTime: "09:50" }),
-    slot({ id: "apt-2", time: "10:00", endTime: "10:40", barber: "Mateus Lima", room: "Chair 02" })
+    slot({ id: "apt-2", time: "10:00", endTime: "10:40", barber: "Mateus Lima", room: "Cadeira 02" })
   ];
 
   it("aprova encaixe livre e devolve o fim calculado", () => {
     const result = validateBooking(
-      { time: "10:00", durationMinutes: 40, barber: "Rafael Costa", room: "Chair 01" },
+      { time: "10:00", durationMinutes: 40, barber: "Rafael Costa", room: "Cadeira 01" },
       slots
     );
 
@@ -241,7 +241,7 @@ describe("validateBooking", () => {
 
   it("bloqueia barbeiro ocupado", () => {
     const result = validateBooking(
-      { time: "09:30", durationMinutes: 30, barber: "Rafael Costa", room: "Chair 04" },
+      { time: "09:30", durationMinutes: 30, barber: "Rafael Costa", room: "Cadeira 04" },
       slots
     );
 
@@ -254,7 +254,7 @@ describe("validateBooking", () => {
 
   it("bloqueia cadeira ocupada mesmo com outro barbeiro", () => {
     const result = validateBooking(
-      { time: "10:20", durationMinutes: 30, barber: "Caio Teixeira", room: "Chair 02" },
+      { time: "10:20", durationMinutes: 30, barber: "Caio Teixeira", room: "Cadeira 02" },
       slots
     );
 
@@ -264,7 +264,7 @@ describe("validateBooking", () => {
 
   it("bloqueia encaixe fora do expediente", () => {
     const result = validateBooking(
-      { time: "19:40", durationMinutes: 40, barber: "Caio Teixeira", room: "Chair 04" },
+      { time: "19:40", durationMinutes: 40, barber: "Caio Teixeira", room: "Cadeira 04" },
       slots,
       { opensAt: "09:00", closesAt: "20:00" }
     );
@@ -274,7 +274,7 @@ describe("validateBooking", () => {
 
   it("aceita encaixe colado no fim de outro atendimento", () => {
     const result = validateBooking(
-      { time: "09:50", durationMinutes: 10, barber: "Rafael Costa", room: "Chair 01" },
+      { time: "09:50", durationMinutes: 10, barber: "Rafael Costa", room: "Cadeira 01" },
       slots
     );
 
@@ -283,7 +283,7 @@ describe("validateBooking", () => {
 
   it("reporta entrada inválida sem quebrar", () => {
     const result = validateBooking(
-      { time: "25:00", durationMinutes: -10, barber: "Rafael Costa", room: "Chair 01" },
+      { time: "25:00", durationMinutes: -10, barber: "Rafael Costa", room: "Cadeira 01" },
       slots
     );
 
@@ -297,7 +297,7 @@ describe("validateBooking", () => {
 describe("métricas derivadas", () => {
   const slots = [
     slot({ id: "apt-1", time: "09:00", endTime: "10:00" }),
-    slot({ id: "apt-2", time: "10:00", endTime: "10:30", barber: "Mateus Lima", room: "Chair 02" })
+    slot({ id: "apt-2", time: "10:00", endTime: "10:30", barber: "Mateus Lima", room: "Cadeira 02" })
   ];
 
   it("calcula ocupação sobre a capacidade real", () => {

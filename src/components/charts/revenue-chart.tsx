@@ -13,8 +13,8 @@ export function RevenueChart() {
       <CardHeader>
         <div className="flex items-center justify-between">
           <div>
-            <CardTitle>Receita semanal</CardTitle>
-            <CardDescription>Fluxo consolidado por dia e densidade de atendimentos.</CardDescription>
+            <CardTitle>Receita da semana</CardTitle>
+            <CardDescription>Quanto entrou e quantos atendimentos em cada dia.</CardDescription>
           </div>
           <div className="rounded-full border border-white/10 bg-white/[0.04] p-2 text-primary">
             <BarChart3 className="h-4 w-4" />

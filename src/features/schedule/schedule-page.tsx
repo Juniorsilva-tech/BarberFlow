@@ -65,8 +65,8 @@ export function SchedulePage() {
             <Badge variant="gold" className="w-fit">
               Agenda
             </Badge>
-            <CardTitle className="text-[3rem] font-display uppercase leading-none sm:text-4xl">Fluxo do dia em leitura única</CardTitle>
-            <CardDescription>Horários, status e janelas livres organizados para operação sem fricção.</CardDescription>
+            <CardTitle className="text-[3rem] font-display uppercase leading-none sm:text-4xl">A agenda de hoje, cadeira por cadeira</CardTitle>
+            <CardDescription>Quem está na cadeira, quem está atrasado e onde ainda cabe encaixe.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-5">
             <div className="-mx-1 flex gap-3 overflow-x-auto px-1 sm:grid sm:grid-cols-6 sm:overflow-visible">
@@ -91,8 +91,8 @@ export function SchedulePage() {
 
         <Card>
           <CardHeader>
-            <CardTitle>Resumo rápido</CardTitle>
-            <CardDescription>Números calculados a partir da agenda atual.</CardDescription>
+            <CardTitle>O dia em números</CardTitle>
+            <CardDescription>Tudo recalculado a cada encaixe confirmado.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-3">
             <div className="rounded-[24px] border border-white/8 bg-white/[0.03] p-4">
@@ -126,13 +126,13 @@ export function SchedulePage() {
         <div role="alert" className="rounded-[24px] border border-rose-500/20 bg-rose-500/10 p-4 text-sm text-rose-200">
           <p className="flex items-center gap-2 font-medium">
             <TriangleAlert className="h-4 w-4" />
-            {conflicts.length} choque(s) de agenda detectado(s)
+            {conflicts.length} horário(s) batendo na agenda
           </p>
           <ul className="mt-2 space-y-1 pl-6 [list-style:disc]">
             {conflicts.map((conflict) => (
               <li key={`${conflict.resource}-${conflict.appointments.join("-")}`}>
                 {conflict.resource === "barber" ? "Barbeiro" : "Cadeira"} {conflict.value} com dois atendimentos
-                sobrepostos.
+                no mesmo horário.
               </li>
             ))}
           </ul>
@@ -145,7 +145,7 @@ export function SchedulePage() {
         <Card>
           <CardHeader>
             <CardTitle>Linha do tempo</CardTitle>
-            <CardDescription>UX limpa para leitura de sequência e status por atendimento.</CardDescription>
+            <CardDescription>Atendimentos em ordem de horário.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-3">
             <AnimatePresence initial={false}>
@@ -181,8 +181,8 @@ export function SchedulePage() {
         <div className="space-y-4">
           <Card>
             <CardHeader>
-              <CardTitle>Janelas livres</CardTitle>
-              <CardDescription>Próximo encaixe de 30 min por barbeiro.</CardDescription>
+              <CardTitle>Onde cabe encaixe</CardTitle>
+              <CardDescription>Primeiro horário livre de 30 min de cada barbeiro.</CardDescription>
             </CardHeader>
             <CardContent className="space-y-3">
               {nextFreeByBarber.map(({ barber, slot }) => (
@@ -202,8 +202,8 @@ export function SchedulePage() {
 
           <EmptyState
             icon={TimerReset}
-            title="Lista de espera vazia"
-            description="Nenhum nome aguardando encaixe no momento. Bom ponto para acionar campanha de reativação."
+            title="Ninguém na lista de espera"
+            description="Quando alguém ligar sem horário marcado, o nome fica aqui até caber em uma janela livre."
           />
         </div>
       </section>

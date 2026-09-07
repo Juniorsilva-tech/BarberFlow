@@ -23,8 +23,8 @@ export function ServicesPage() {
             <Badge variant="gold" className="w-fit">
               Serviços
             </Badge>
-            <CardTitle className="text-[3rem] font-display uppercase leading-none sm:text-4xl">Portfólio pensado para margem e percepção</CardTitle>
-            <CardDescription>Cards claros para apresentar categorias, duração, valor e pressão de demanda.</CardDescription>
+            <CardTitle className="text-[3rem] font-display uppercase leading-none sm:text-4xl">Quanto cada serviço rende por hora de cadeira</CardTitle>
+            <CardDescription>Duração e preço definem as janelas livres da agenda: mudar aqui muda o que cabe no dia.</CardDescription>
           </CardHeader>
           <CardContent className="grid gap-3 sm:grid-cols-3">
             <div className="rounded-[22px] border border-white/8 bg-white/[0.03] p-4">
@@ -50,8 +50,8 @@ export function ServicesPage() {
 
         <Card>
           <CardHeader>
-            <CardTitle>Leitura comercial</CardTitle>
-            <CardDescription>O que impulsiona receita e diferenciação.</CardDescription>
+            <CardTitle>Destaques de hoje</CardTitle>
+            <CardDescription>Calculado a partir dos atendimentos do dia.</CardDescription>
           </CardHeader>
           <CardContent className="grid gap-3 sm:grid-cols-2 xl:grid-cols-1">
             <div className="rounded-[22px] border border-white/8 bg-white/[0.03] p-4">

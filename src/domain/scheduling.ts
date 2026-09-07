@@ -271,13 +271,13 @@ export function validateBooking(
   try {
     start = parseTime(request.time);
   } catch {
-    issues.push({ code: "invalid-time", message: `Horário inválido: "${request.time}".` });
+    issues.push({ code: "invalid-time", message: `Horário inválido: "${request.time}". Use o formato HH:MM.` });
   }
 
   if (!Number.isInteger(request.durationMinutes) || request.durationMinutes <= 0) {
     issues.push({
       code: "invalid-duration",
-      message: "A duração precisa ser um número de minutos maior que zero."
+      message: "A duração precisa ser um número de minutos acima de zero."
     });
   }
 
@@ -292,7 +292,7 @@ export function validateBooking(
   if (range.start < opensAt || range.end > closesAt) {
     issues.push({
       code: "outside-business-hours",
-      message: `A barbearia atende das ${businessHours.opensAt} às ${businessHours.closesAt}.`
+      message: `A barbearia só atende das ${businessHours.opensAt} às ${businessHours.closesAt}.`
     });
   }
 
@@ -304,7 +304,7 @@ export function validateBooking(
     if (slot.barber === request.barber) {
       issues.push({
         code: "barber-busy",
-        message: `${request.barber} já atende das ${slot.time} às ${slot.endTime}.`,
+        message: `${request.barber} já tem cliente das ${slot.time} às ${slot.endTime}.`,
         conflictsWith: slot.id
       });
     }
@@ -312,7 +312,7 @@ export function validateBooking(
     if (slot.room === request.room) {
       issues.push({
         code: "room-busy",
-        message: `${request.room} está ocupada das ${slot.time} às ${slot.endTime}.`,
+        message: `A ${request.room} está ocupada das ${slot.time} às ${slot.endTime}.`,
         conflictsWith: slot.id
       });
     }

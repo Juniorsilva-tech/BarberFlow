@@ -36,6 +36,35 @@ O BarberFlow é um projeto front-end construído com **Next.js**, **TypeScript**
 - Carga por barbeiro, ranking de serviços e ritmo do turno calculados da agenda
 - Loading states e estados vazios
 
+### Escrita da interface
+
+Toda a copy foi reescrita com uma regra: **o texto fala do problema da
+barbearia, não da interface.** A versão anterior descrevia as próprias
+decisões de design para quem estava usando o produto — havia seção
+explicando "densidade útil", card de estado vazio dizendo que ele existia
+para "evitar ruído e reforçar clareza visual" e tabela de clientes
+anunciando o uso de `useDeferredValue`. Vocabulário de designer dentro da
+tela do operador é ruído.
+
+O que mudou na prática:
+
+- Título do dashboard deixou de ser "Controle o turno inteiro sem perder
+  legibilidade" e virou "O que está acontecendo no salão agora".
+- Mensagens de erro dizem o motivo e o horário: *"Rafael Costa já tem
+  cliente das 09:00 às 09:50"*, não "conflito detectado".
+- Estados vazios explicam o que apareceria ali, em vez de justificar o
+  próprio layout.
+- Um idioma só: `Chair 01` virou `Cadeira 01`, e cargos como *Master
+  Barber* viraram *Barbeiro-chefe*.
+- Erro de campo aparece embaixo do campo, com `aria-invalid` e
+  `aria-describedby`; só o conflito de agenda, que depende de barbeiro,
+  cadeira e horário ao mesmo tempo, fica no bloco final do formulário.
+- Depoimentos e planos estão marcados como fictícios. É um projeto de
+  portfólio: inventar prova social sem avisar custa mais credibilidade do
+  que ganha.
+
+---
+
 ### Regras de agendamento
 
 O núcleo de regras vive em `src/domain/scheduling.ts`: um módulo puro, sem React

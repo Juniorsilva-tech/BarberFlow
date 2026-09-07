@@ -77,15 +77,16 @@ export function AppShell({ children }: { children: ReactNode }) {
 
           <div className="mt-auto rounded-[26px] border border-primary/15 bg-primary/8 p-4">
             <div className="flex items-center justify-between">
-              <p className="text-xs uppercase tracking-[0.2em] text-primary">Leitura do turno</p>
+              <p className="text-xs uppercase tracking-[0.2em] text-primary">Resumo do turno</p>
               <Sparkles className="h-4 w-4 text-primary" />
             </div>
             <p className="mt-3 text-base font-semibold">
-              {formatCompactCurrency(revenue.total)} previstos com {summary.chairsInUse} de {summary.chairs} cadeiras em uso
+              {formatCompactCurrency(revenue.total)} previstos hoje, com {summary.chairsInUse} de {summary.chairs} cadeiras
+              ocupadas
             </p>
             <p className="mt-2 text-sm leading-6 text-muted-foreground">
               {pulse.late.length > 0
-                ? `${pulse.late[0].client} está atrasado desde as ${pulse.late[0].time}. Ajuste os encaixes de ${pulse.late[0].room} antes de abrir novos horários.`
+                ? `${pulse.late[0].client} está atrasado desde as ${pulse.late[0].time}. Segure os encaixes da ${pulse.late[0].room} até normalizar.`
                 : "Turno sem atrasos. Boa janela para abrir encaixe de última hora."}
             </p>
           </div>
@@ -106,7 +107,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
               <div className="hidden items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-sm text-muted-foreground lg:flex">
                 <Search className="h-4 w-4" />
-                Operação de hoje com agenda, clientes e serviços em tempo real
+                Buscar cliente, horário ou serviço
               </div>
 
               <div className="flex items-center gap-2 sm:gap-3">
@@ -115,7 +116,8 @@ export function AppShell({ children }: { children: ReactNode }) {
                 </Button>
                 <button
                   type="button"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-muted-foreground sm:h-11 sm:w-11"
+                  aria-label="Notificações"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-muted-foreground transition-colors hover:text-foreground sm:h-11 sm:w-11"
                 >
                   <Bell className="h-4 w-4" />
                 </button>

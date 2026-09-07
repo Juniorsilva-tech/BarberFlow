@@ -16,39 +16,39 @@ import {
 } from "@/types";
 
 export const heroStats: HeroStat[] = [
-  { label: "ocupação semanal", value: "87%" },
-  { label: "ticket por visita", value: "R$ 128" },
-  { label: "no-shows", value: "-32%" }
+  { label: "ocupação da agenda", value: "87%" },
+  { label: "ticket por atendimento", value: "R$ 128" },
+  { label: "faltas no mês", value: "-32%" }
 ];
 
 export const platformFeatures: Feature[] = [
   {
     eyebrow: "Operação",
-    title: "Agenda viva, sem ruído operacional",
+    title: "Uma agenda que recusa conflito",
     description:
-      "Confirmações, encaixes e disponibilidade em uma leitura rápida para manter a casa cheia sem perder ritmo.",
-    proof: "encaixe validado contra barbeiro e cadeira"
+      "As janelas livres saem da duração do serviço e do horário de cada barbeiro. Encaixe em cima de outro atendimento é bloqueado com o motivo na tela.",
+    proof: "nenhum cliente marcado na cadeira ocupada"
   },
   {
     eyebrow: "Relacionamento",
-    title: "Clientes recorrentes tratados como ativo",
+    title: "Cliente com histórico, não só nome",
     description:
-      "Histórico, ticket, preferências e frequência organizados para elevar retenção e aumentar upsell de forma natural.",
-    proof: "ficha do cliente com LTV e última visita"
+      "Última visita, total já gasto e serviço favorito na mesma linha, com busca por nome e filtro por status.",
+    proof: "quem não aparece há meses fica visível"
   },
   {
     eyebrow: "Inteligência",
-    title: "Métricas que orientam decisão",
+    title: "Números que saem da agenda",
     description:
-      "Faturamento, serviço mais rentável, barbeiro com maior recorrência e fluxo diário prontos para ação.",
-    proof: "ocupação calculada a partir da agenda real"
+      "Ocupação, receita prevista, ticket médio e carga de cada barbeiro calculados dos atendimentos do dia, não digitados à mão.",
+    proof: "nenhum número fixo no código"
   }
 ];
 
 export const barbers: Barber[] = [
   {
     name: "Rafael Costa",
-    role: "Master Barber",
+    role: "Barbeiro-chefe",
     experience: "11 anos",
     focus: "Fade técnico e acabamento de navalha",
     image:
@@ -56,7 +56,7 @@ export const barbers: Barber[] = [
   },
   {
     name: "Mateus Lima",
-    role: "Style Director",
+    role: "Especialista em barba",
     experience: "8 anos",
     focus: "Visagismo masculino e barba executiva",
     image:
@@ -64,7 +64,7 @@ export const barbers: Barber[] = [
   },
   {
     name: "Caio Teixeira",
-    role: "Senior Barber",
+    role: "Barbeiro sênior",
     experience: "6 anos",
     focus: "Cortes clássicos, textura e finalização de assinatura",
     image:
@@ -75,40 +75,40 @@ export const barbers: Barber[] = [
 export const testimonials: Testimonial[] = [
   {
     name: "Henrique Prado",
-    role: "Sócio, Northline Barber Club",
+    role: "Sócio, Northline Barber Club (personagem fictício)",
     quote:
-      "O BarberFlow deixou a operação precisa. A equipe ganhou ritmo e o cliente percebeu consistência alta em cada contato."
+      "Parei de descobrir horário furado só quando o cliente já estava na porta. O sistema não deixa marcar em cima."
   },
   {
     name: "João Arcoverde",
-    role: "Founder, Faro Grooming",
+    role: "Dono, Faro Grooming (personagem fictício)",
     quote:
-      "Finalmente um painel que parece produto real. Agenda, clientes e receita conversam sem virar uma bagunça visual."
+      "Abro o painel de manhã e já sei quanto o dia deve render e qual cadeira está ociosa. Antes eu só descobria no fechamento."
   },
   {
     name: "Lucas Mattar",
-    role: "Owner, Atlas Barber House",
+    role: "Dono, Atlas Barber House (personagem fictício)",
     quote:
-      "A leitura das métricas ficou simples. Tomamos decisão mais rápido e reduzimos falta em poucos dias."
+      "Consigo ver quem não volta há meses e ligar antes de perder o cliente de vez."
   }
 ];
 
 export const gallery: GalleryItem[] = [
   {
-    title: "Recepção, cadeira e saída em fluxo contínuo",
-    subtitle: "A operação gira com cadência, sem ruído visual ou operacional",
+    title: "Da recepção à saída",
+    subtitle: "Check-in, atendimento e pagamento sem fila no balcão",
     image:
       "https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=900&q=80"
   },
   {
-    title: "Ambiente editorial",
-    subtitle: "Materiais escuros, luz controlada e identidade masculina bem dirigida",
+    title: "O ambiente",
+    subtitle: "Iluminação baixa, materiais escuros e espelho por cadeira",
     image:
       "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=900&q=80"
   },
   {
-    title: "Detalhe de execução",
-    subtitle: "Precisão de corte, produto e acabamento como linguagem de marca",
+    title: "O acabamento",
+    subtitle: "Navalha, toalha quente e finalização revisada antes do espelho",
     image:
       "https://images.unsplash.com/photo-1517832606299-7ae9b720a186?auto=format&fit=crop&w=900&q=80"
   }
@@ -118,44 +118,44 @@ export const pricingTiers: PricingTier[] = [
   {
     name: "Studio",
     price: "R$ 149/mês",
-    description: "Para barbearias enxutas que querem operação limpa e visual refinado.",
-    features: ["Agenda inteligente", "Cadastro de clientes", "Dashboard essencial", "WhatsApp CTA pronto"]
+    description: "Para barbearia de uma ou duas cadeiras, com um barbeiro cuidando da agenda.",
+    features: ["Agenda com bloqueio de conflito", "Cadastro de clientes", "Painel do dia", "Botão de WhatsApp na página"]
   },
   {
     name: "Signature",
     price: "R$ 299/mês",
-    description: "Estrutura ideal para times em crescimento e ticket médio acima da praça.",
+    description: "Para equipe de três a cinco barbeiros que já disputa cadeira no fim de semana.",
     features: [
       "Tudo do Studio",
-      "Métricas avançadas",
-      "Relatórios por barbeiro",
-      "Leitura operacional mais densa"
+      "Ocupação e receita por dia",
+      "Relatório por barbeiro e por serviço",
+      "Carga de cada cadeira no turno"
     ],
     highlighted: true
   },
   {
     name: "Flagship",
     price: "Sob consulta",
-    description: "Para operações com múltiplas cadeiras, foco em retenção e padrão de marca elevado.",
-    features: ["Multiunidade", "Fluxos customizados", "Onboarding dedicado", "Consultoria de operação"]
+    description: "Para quem tem mais de uma unidade e precisa comparar praças.",
+    features: ["Várias unidades", "Regras de agenda sob medida", "Implantação acompanhada", "Suporte por telefone"]
   }
 ];
 
 export const faqItems: FaqItem[] = [
   {
-    question: "O BarberFlow já vem com agendamento online?",
+    question: "Dá para usar na minha barbearia hoje?",
     answer:
-      "Este projeto demonstra a camada de produto e operação. O fluxo usa dados mockados, sem backend ou integrações reais."
+      "Ainda não. Este é um projeto de portfólio: as regras de agenda são reais e testadas, mas os dados ficam na memória do navegador. Sem banco, login ou integração."
   },
   {
-    question: "Consigo adaptar a identidade para outra barbearia?",
+    question: "As regras de agenda funcionam mesmo?",
     answer:
-      "Sim. A base foi estruturada com tokens visuais, dados centralizados e componentes reutilizáveis para customização rápida."
+      "Sim. Janela livre, conflito de barbeiro, conflito de cadeira e horário fora do expediente são calculados por um módulo próprio, coberto por testes automatizados."
   },
   {
-    question: "Esse projeto está pronto para evoluir?",
+    question: "O que falta para virar produto?",
     answer:
-      "A arquitetura foi separada em app, components, features, hooks, services, types, data e styles para suportar crescimento."
+      "Banco de dados, autenticação e agenda de vários dias. A separação entre regra, dados e interface foi feita justamente para essa troca não exigir reescrita."
   }
 ];
 
@@ -165,13 +165,13 @@ export const metrics: MetricCard[] = [
     title: "Faturamento do mês",
     value: "R$ 48.200",
     delta: "+14%",
-    detail: "comparado aos últimos 30 dias"
+    detail: "contra os 30 dias anteriores"
   },
   {
     title: "Retenção de clientes",
     value: "74%",
     delta: "+4%",
-    detail: "recorrência acima da meta"
+    detail: "clientes que voltaram em até 30 dias"
   }
 ];
 
@@ -200,7 +200,7 @@ export const todayAppointments: Appointment[] = [
     time: "09:00",
     endTime: "09:50",
     status: "Em atendimento",
-    room: "Chair 01"
+    room: "Cadeira 01"
   },
   {
     id: "apt-2",
@@ -210,7 +210,7 @@ export const todayAppointments: Appointment[] = [
     time: "09:15",
     endTime: "09:55",
     status: "Em atendimento",
-    room: "Chair 02"
+    room: "Cadeira 02"
   },
   {
     id: "apt-3",
@@ -220,7 +220,7 @@ export const todayAppointments: Appointment[] = [
     time: "09:30",
     endTime: "10:00",
     status: "Em atendimento",
-    room: "Chair 03"
+    room: "Cadeira 03"
   },
   {
     id: "apt-4",
@@ -230,7 +230,7 @@ export const todayAppointments: Appointment[] = [
     time: "10:00",
     endTime: "10:40",
     status: "Chegando",
-    room: "Chair 01"
+    room: "Cadeira 01"
   },
   {
     id: "apt-5",
@@ -240,7 +240,7 @@ export const todayAppointments: Appointment[] = [
     time: "10:00",
     endTime: "10:30",
     status: "Chegando",
-    room: "Chair 02"
+    room: "Cadeira 02"
   },
   {
     id: "apt-6",
@@ -250,7 +250,7 @@ export const todayAppointments: Appointment[] = [
     time: "10:10",
     endTime: "10:50",
     status: "Confirmado",
-    room: "Chair 03"
+    room: "Cadeira 03"
   },
   {
     id: "apt-7",
@@ -260,7 +260,7 @@ export const todayAppointments: Appointment[] = [
     time: "10:40",
     endTime: "11:30",
     status: "Confirmado",
-    room: "Chair 02"
+    room: "Cadeira 02"
   },
   {
     id: "apt-8",
@@ -270,7 +270,7 @@ export const todayAppointments: Appointment[] = [
     time: "11:00",
     endTime: "11:30",
     status: "Confirmado",
-    room: "Chair 01"
+    room: "Cadeira 01"
   },
   {
     id: "apt-9",
@@ -280,7 +280,7 @@ export const todayAppointments: Appointment[] = [
     time: "11:30",
     endTime: "12:00",
     status: "Confirmado",
-    room: "Chair 03"
+    room: "Cadeira 03"
   },
   {
     id: "apt-10",
@@ -290,7 +290,7 @@ export const todayAppointments: Appointment[] = [
     time: "12:00",
     endTime: "12:40",
     status: "Confirmado",
-    room: "Chair 02"
+    room: "Cadeira 02"
   },
   {
     id: "apt-11",
@@ -300,7 +300,7 @@ export const todayAppointments: Appointment[] = [
     time: "12:30",
     endTime: "13:10",
     status: "Confirmado",
-    room: "Chair 01"
+    room: "Cadeira 01"
   },
   {
     id: "apt-12",
@@ -310,7 +310,7 @@ export const todayAppointments: Appointment[] = [
     time: "13:00",
     endTime: "13:50",
     status: "Confirmado",
-    room: "Chair 03"
+    room: "Cadeira 03"
   },
   {
     id: "apt-13",
@@ -320,7 +320,7 @@ export const todayAppointments: Appointment[] = [
     time: "14:00",
     endTime: "14:25",
     status: "Confirmado",
-    room: "Chair 02"
+    room: "Cadeira 02"
   },
   {
     id: "apt-14",
@@ -330,7 +330,7 @@ export const todayAppointments: Appointment[] = [
     time: "14:20",
     endTime: "15:10",
     status: "Atrasado",
-    room: "Chair 01"
+    room: "Cadeira 01"
   },
   {
     id: "apt-15",
@@ -340,7 +340,7 @@ export const todayAppointments: Appointment[] = [
     time: "14:30",
     endTime: "15:10",
     status: "Confirmado",
-    room: "Chair 03"
+    room: "Cadeira 03"
   },
   {
     id: "apt-16",
@@ -350,7 +350,7 @@ export const todayAppointments: Appointment[] = [
     time: "15:00",
     endTime: "15:50",
     status: "Confirmado",
-    room: "Chair 02"
+    room: "Cadeira 02"
   },
   {
     id: "apt-17",
@@ -360,7 +360,7 @@ export const todayAppointments: Appointment[] = [
     time: "15:30",
     endTime: "16:10",
     status: "Confirmado",
-    room: "Chair 01"
+    room: "Cadeira 01"
   },
   {
     id: "apt-18",
@@ -370,7 +370,7 @@ export const todayAppointments: Appointment[] = [
     time: "16:00",
     endTime: "16:40",
     status: "Confirmado",
-    room: "Chair 02"
+    room: "Cadeira 02"
   },
   {
     id: "apt-19",
@@ -380,7 +380,7 @@ export const todayAppointments: Appointment[] = [
     time: "16:00",
     endTime: "16:25",
     status: "Confirmado",
-    room: "Chair 04"
+    room: "Cadeira 04"
   },
   {
     id: "apt-20",
@@ -390,7 +390,7 @@ export const todayAppointments: Appointment[] = [
     time: "17:00",
     endTime: "18:30",
     status: "Confirmado",
-    room: "Chair 04"
+    room: "Cadeira 04"
   },
   {
     id: "apt-21",
@@ -400,7 +400,7 @@ export const todayAppointments: Appointment[] = [
     time: "17:00",
     endTime: "17:50",
     status: "Confirmado",
-    room: "Chair 03"
+    room: "Cadeira 03"
   },
   {
     id: "apt-22",
@@ -410,7 +410,7 @@ export const todayAppointments: Appointment[] = [
     time: "18:00",
     endTime: "18:30",
     status: "Confirmado",
-    room: "Chair 02"
+    room: "Cadeira 02"
   },
   {
     id: "apt-23",
@@ -420,7 +420,7 @@ export const todayAppointments: Appointment[] = [
     time: "18:30",
     endTime: "19:10",
     status: "Confirmado",
-    room: "Chair 03"
+    room: "Cadeira 03"
   }
 ];
 
@@ -546,7 +546,7 @@ export const recentActivity: ActivityItem[] = [
   },
   {
     title: "Agenda abriu vaga",
-    description: "Cancelamento às 17:20 liberou encaixe na Chair 03.",
+    description: "Cancelamento às 17:20 liberou encaixe na Cadeira 03.",
     time: "há 41 min"
   }
 ];

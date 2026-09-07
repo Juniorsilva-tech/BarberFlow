@@ -10,7 +10,7 @@ export function Logo({ className }: { className?: string }) {
       </div>
       <div>
         <p className="font-display text-2xl uppercase leading-none tracking-[0.08em]">BarberFlow</p>
-        <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Editorial grooming ops</p>
+        <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Gestão de barbearia</p>
       </div>
     </div>
   );

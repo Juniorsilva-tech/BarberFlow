@@ -44,7 +44,8 @@ describe("formatDuration", () => {
   it("formata minutos para leitura", () => {
     expect(formatDuration(25)).toBe("25 min");
     expect(formatDuration(60)).toBe("1h");
-    expect(formatDuration(90)).toBe("1h 30");
+    expect(formatDuration(90)).toBe("1h30");
+    expect(formatDuration(305)).toBe("5h05");
   });
 });
 

@@ -15,6 +15,8 @@ export type Feature = {
   title: string;
   description: string;
   eyebrow: string;
+  /** Frase curta de prova exibida no rodapé do card. */
+  proof: string;
 };
 
 export type Barber = {

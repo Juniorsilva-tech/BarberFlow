@@ -5,12 +5,19 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { services } from "@/data/mock";
 import { formatDuration } from "@/domain/scheduling";
+import { getServiceRanking } from "@/services/booking-service";
 import { formatCurrency } from "@/lib/utils";
 
 export function ServicesPage() {
+  const ranking = getServiceRanking();
+  const mostBooked = [...ranking].sort((a, b) => b.count - a.count)[0];
+  const bestPerHour = [...services].sort(
+    (a, b) => b.price / b.durationMinutes - a.price / a.durationMinutes
+  )[0];
+
   return (
     <div className="space-y-4 sm:space-y-5">
-      <section className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_320px]">
+      <section className="grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_320px]">
         <Card>
           <CardHeader>
             <Badge variant="gold" className="w-fit">
@@ -19,6 +26,26 @@ export function ServicesPage() {
             <CardTitle className="text-[3rem] font-display uppercase leading-none sm:text-4xl">Portfólio pensado para margem e percepção</CardTitle>
             <CardDescription>Cards claros para apresentar categorias, duração, valor e pressão de demanda.</CardDescription>
           </CardHeader>
+          <CardContent className="grid gap-3 sm:grid-cols-3">
+            <div className="rounded-[22px] border border-white/8 bg-white/[0.03] p-4">
+              <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground">Serviços ativos</p>
+              <p className="mt-2 text-2xl font-semibold tabular-nums">{services.length}</p>
+            </div>
+            <div className="rounded-[22px] border border-white/8 bg-white/[0.03] p-4">
+              <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground">Ticket mais alto</p>
+              <p className="mt-2 text-2xl font-semibold tabular-nums">
+                {formatCurrency(Math.max(...services.map((service) => service.price)))}
+              </p>
+            </div>
+            <div className="rounded-[22px] border border-white/8 bg-white/[0.03] p-4">
+              <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground">Duração média</p>
+              <p className="mt-2 text-2xl font-semibold tabular-nums">
+                {formatDuration(
+                  Math.round(services.reduce((sum, service) => sum + service.durationMinutes, 0) / services.length)
+                )}
+              </p>
+            </div>
+          </CardContent>
         </Card>
 
         <Card>
@@ -28,12 +55,17 @@ export function ServicesPage() {
           </CardHeader>
           <CardContent className="grid gap-3 sm:grid-cols-2 xl:grid-cols-1">
             <div className="rounded-[22px] border border-white/8 bg-white/[0.03] p-4">
-              <p className="text-sm text-muted-foreground">Serviço mais vendido</p>
-              <p className="mt-2 text-2xl font-semibold">Corte Premium</p>
+              <p className="text-sm text-muted-foreground">Mais agendado hoje</p>
+              <p className="mt-2 text-2xl font-semibold">{mostBooked.service}</p>
+              <p className="mt-1 text-sm text-muted-foreground">{mostBooked.count} atendimentos no dia</p>
             </div>
             <div className="rounded-[22px] border border-white/8 bg-white/[0.03] p-4">
-              <p className="text-sm text-muted-foreground">Maior margem</p>
-              <p className="mt-2 text-2xl font-semibold">Ritual Noivo</p>
+              <p className="text-sm text-muted-foreground">Maior receita por hora de cadeira</p>
+              <p className="mt-2 text-2xl font-semibold">{bestPerHour.name}</p>
+              <p className="mt-1 text-sm text-muted-foreground">
+                {formatCurrency(Math.round((bestPerHour.price / bestPerHour.durationMinutes) * 60))} por hora ·{" "}
+                {formatDuration(bestPerHour.durationMinutes)}
+              </p>
             </div>
           </CardContent>
         </Card>
@@ -41,7 +73,7 @@ export function ServicesPage() {
 
       <section className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {services.map((service) => (
-          <Card key={service.name} className="h-full">
+          <Card key={service.name} interactive className="h-full">
             <CardHeader className="space-y-4">
               <div className="flex items-center justify-between">
                 <Badge variant="default">{service.category}</Badge>

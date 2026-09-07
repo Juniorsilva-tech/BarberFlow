@@ -36,7 +36,7 @@ export function ClientsPage() {
 
   return (
     <div className="space-y-4 sm:space-y-5">
-      <section className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_320px]">
+      <section className="grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_320px]">
         <Card>
           <CardHeader>
             <Badge variant="gold" className="w-fit">
@@ -103,7 +103,7 @@ export function ClientsPage() {
         <CardHeader>
           <CardTitle>Base de clientes</CardTitle>
           <CardDescription>
-            {filteredClients.length} registros em exibição. Uso de `useDeferredValue` para manter a busca fluida.
+            {filteredClients.length} de {clients.length} clientes em exibição, filtrados por nome ou serviço favorito.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-3">

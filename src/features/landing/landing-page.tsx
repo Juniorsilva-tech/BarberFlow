@@ -22,7 +22,8 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { formatCompactCurrency } from "@/lib/utils";
+import { CountUp } from "@/components/motion/count-up";
+import { cn } from "@/lib/utils";
 
 import { LeadForm } from "./lead-form";
 
@@ -36,7 +37,8 @@ export function LandingPage() {
       <SiteHeader />
 
       <main>
-        <section className="shell py-10 sm:py-14 lg:py-20">
+        <section className="relative shell py-10 sm:py-14 lg:py-20">
+          <div className="aurora" aria-hidden />
           <div className="grid gap-8 xl:grid-cols-[minmax(0,1.05fr)_minmax(340px,0.95fr)] xl:items-start">
             <FadeIn className="space-y-7">
               <div className="flex flex-wrap items-center gap-3">
@@ -73,18 +75,18 @@ export function LandingPage() {
               </div>
 
               <Card className="overflow-hidden bg-white/[0.02]">
-                <CardContent className="grid gap-4 p-4 sm:grid-cols-[1fr_auto] sm:p-5">
+                <CardContent className="space-y-3 p-4 sm:p-5">
                   <div className="grid gap-3 sm:grid-cols-3">
                     {heroStats.map((stat, index) => (
                       <FadeIn key={stat.label} delay={0.05 * index}>
-                        <div className="rounded-[22px] border border-white/8 bg-background/40 p-4">
-                          <p className="text-[11px] uppercase tracking-[0.18em] text-muted-foreground">{stat.label}</p>
+                        <div className="h-full rounded-[22px] border border-white/8 bg-background/40 p-4 transition-colors hover:border-primary/25">
+                          <p className="text-[11px] uppercase leading-4 tracking-[0.18em] text-muted-foreground">{stat.label}</p>
                           <p className="mt-2 text-2xl font-semibold">{stat.value}</p>
                         </div>
                       </FadeIn>
                     ))}
                   </div>
-                  <div className="rounded-[22px] border border-primary/15 bg-primary/8 p-4 sm:min-w-52">
+                  <div className="rounded-[22px] border border-primary/15 bg-primary/8 p-4">
                     <p className="text-[11px] uppercase tracking-[0.18em] text-primary">Leitura curta</p>
                     <p className="mt-2 text-sm leading-6 text-muted-foreground">
                       Sexta concentra o melhor ticket do ciclo. O turno da noite puxa margem por mix de corte e barba.
@@ -111,15 +113,15 @@ export function LandingPage() {
                   <CardContent className="space-y-3">
                     <div className="rounded-[22px] border border-white/8 bg-white/[0.02] p-4">
                       <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground">Atendimentos confirmados</p>
-                      <p className="mt-2 text-3xl font-semibold">{snapshot.appointmentsToday}</p>
+                      <CountUp value={snapshot.appointmentsToday} className="mt-2 block text-3xl font-semibold" />
                     </div>
                     <div className="rounded-[22px] border border-white/8 bg-white/[0.02] p-4">
                       <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground">Clientes ativos</p>
-                      <p className="mt-2 text-3xl font-semibold">{snapshot.activeClients}</p>
+                      <CountUp value={snapshot.activeClients} className="mt-2 block text-3xl font-semibold" />
                     </div>
                     <div className="rounded-[22px] border border-primary/15 bg-primary/8 p-4">
                       <p className="text-xs uppercase tracking-[0.18em] text-primary">Faturamento projetado</p>
-                      <p className="mt-2 text-3xl font-semibold">{formatCompactCurrency(48200)}</p>
+                      <CountUp value={48200} format="compactCurrency" className="mt-2 block text-3xl font-semibold" />
                     </div>
                   </CardContent>
                 </Card>
@@ -143,8 +145,15 @@ export function LandingPage() {
               </div>
 
               <Card className="order-1 overflow-hidden p-3 sm:order-2">
-                <div className="relative h-[24rem] overflow-hidden rounded-[28px] sm:h-[30rem]">
-                  <Image src={heroBarber.image} alt={heroBarber.name} fill className="object-cover" />
+                <div className="relative h-[24rem] overflow-hidden rounded-[28px] bg-gradient-to-br from-primary/15 via-white/[0.04] to-transparent sm:h-[30rem]">
+                  <Image
+                    src={heroBarber.image}
+                    alt={heroBarber.name}
+                    fill
+                    priority
+                    sizes="(min-width: 1280px) 32rem, (min-width: 640px) 55vw, 100vw"
+                    className="object-cover transition-transform duration-700 hover:scale-[1.03]"
+                  />
                   <div className="absolute inset-0 bg-gradient-to-t from-background via-background/30 to-transparent" />
                   <div className="absolute inset-x-0 bottom-0 space-y-4 p-5">
                     <div className="flex items-center gap-2">
@@ -164,10 +173,15 @@ export function LandingPage() {
                         <span className="text-xs uppercase tracking-[0.16em] text-muted-foreground">em fluxo</span>
                       </div>
                       {nextAppointments.map((appointment) => (
-                        <div key={appointment.id} className="flex items-center justify-between text-sm text-muted-foreground">
-                          <span>{appointment.time}</span>
-                          <span>{appointment.service}</span>
-                          <span>{appointment.room}</span>
+                        <div
+                          key={appointment.id}
+                          className="grid grid-cols-[3.2rem_minmax(0,1fr)_auto] items-center gap-2 text-sm text-muted-foreground"
+                        >
+                          <span className="tabular-nums text-foreground">{appointment.time}</span>
+                          <span className="truncate">{appointment.service}</span>
+                          <span className="text-[10px] uppercase tracking-[0.14em]">
+                            {appointment.room.replace("Chair ", "C")}
+                          </span>
                         </div>
                       ))}
                     </div>
@@ -187,7 +201,7 @@ export function LandingPage() {
           <div className="grid gap-4 lg:grid-cols-3">
             {platformFeatures.map((feature, index) => (
               <FadeIn key={feature.title} delay={index * 0.06}>
-                <Card className="h-full">
+                <Card interactive className="h-full">
                   <CardHeader className="gap-3">
                     <Badge variant="default" className="w-fit">
                       {feature.eyebrow}
@@ -198,7 +212,7 @@ export function LandingPage() {
                   <CardContent>
                     <div className="flex items-center gap-2 text-sm text-primary">
                       <ShieldCheck className="h-4 w-4" />
-                      fluxo pensado para times consistentes
+                      {feature.proof}
                     </div>
                   </CardContent>
                 </Card>
@@ -216,7 +230,7 @@ export function LandingPage() {
           <div className="grid gap-5 lg:grid-cols-3">
             {barbers.map((barber, index) => (
               <FadeIn key={barber.name} delay={index * 0.06}>
-                <Card className="overflow-hidden p-3">
+                <Card interactive className="overflow-hidden p-3">
                   <div className="relative h-72 overflow-hidden rounded-[24px] sm:h-80">
                     <Image
                       src={barber.image}
@@ -249,9 +263,15 @@ export function LandingPage() {
           />
           <div className="grid gap-4 lg:grid-cols-[1.2fr_0.8fr]">
             <FadeIn className="grid gap-4 md:grid-cols-2 lg:grid-cols-[1.05fr_0.95fr]">
-              <Card className="relative overflow-hidden p-3 md:row-span-2">
+              <Card interactive className="relative overflow-hidden p-3 md:row-span-2">
                 <div className="relative h-[25rem] overflow-hidden rounded-[26px] md:h-full md:min-h-[34rem]">
-                  <Image src={gallery[0].image} alt={gallery[0].title} fill className="object-cover" />
+                  <Image
+                    src={gallery[0].image}
+                    alt={gallery[0].title}
+                    fill
+                    sizes="(min-width: 768px) 40vw, 100vw"
+                    className="object-cover transition-transform duration-700 hover:scale-[1.04]"
+                  />
                   <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent" />
                   <div className="absolute inset-x-0 bottom-0 p-5">
                     <p className="text-2xl font-semibold">{gallery[0].title}</p>
@@ -260,9 +280,15 @@ export function LandingPage() {
                 </div>
               </Card>
               {gallery.slice(1).map((item) => (
-                <Card key={item.title} className="overflow-hidden p-3">
+                <Card key={item.title} interactive className="overflow-hidden p-3">
                   <div className="relative h-60 overflow-hidden rounded-[24px]">
-                    <Image src={item.image} alt={item.title} fill className="object-cover" />
+                    <Image
+                      src={item.image}
+                      alt={item.title}
+                      fill
+                      sizes="(min-width: 768px) 28vw, 100vw"
+                      className="object-cover transition-transform duration-700 hover:scale-[1.04]"
+                    />
                     <div className="absolute inset-0 bg-gradient-to-t from-background via-background/10 to-transparent" />
                   </div>
                   <div className="space-y-2 p-4">
@@ -321,7 +347,7 @@ export function LandingPage() {
           <div className="grid gap-5 lg:grid-cols-3">
             {testimonials.map((testimonial, index) => (
               <FadeIn key={testimonial.name} delay={index * 0.06}>
-                <Card className="h-full">
+                <Card interactive className="h-full">
                   <CardHeader className="gap-4">
                     <div className="flex items-center justify-between">
                       <div className="flex gap-1 text-primary">
@@ -355,7 +381,7 @@ export function LandingPage() {
           <div className="grid gap-5 lg:grid-cols-3">
             {pricingTiers.map((tier, index) => (
               <FadeIn key={tier.name} delay={index * 0.06}>
-                <Card className={tier.highlighted ? "border-primary/20 bg-primary/8" : undefined}>
+                <Card interactive className={cn("h-full", tier.highlighted && "border-primary/20 bg-primary/8")}>
                   <CardHeader className="gap-4">
                     <div className="flex items-center justify-between">
                       <CardTitle className="text-2xl">{tier.name}</CardTitle>
@@ -433,7 +459,7 @@ export function LandingPage() {
           <div className="grid gap-4 lg:grid-cols-2">
             {faqItems.map((item, index) => (
               <FadeIn key={item.question} delay={index * 0.05}>
-                <Card className="h-full">
+                <Card interactive className="h-full">
                   <CardContent className="space-y-3 p-5 sm:p-6">
                     <p className="text-lg font-semibold">{item.question}</p>
                     <p className="text-sm leading-7 text-muted-foreground">{item.answer}</p>

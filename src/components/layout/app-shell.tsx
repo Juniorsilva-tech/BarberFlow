@@ -2,17 +2,29 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { motion } from "framer-motion";
 import { Bell, Search, Sparkles } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { appNav } from "@/data/navigation";
-import { cn } from "@/lib/utils";
+import { todayAppointments } from "@/data/mock";
+import { getRevenueForecast, getScheduleSummary, getShiftPulse } from "@/services/booking-service";
+import { cn, formatCompactCurrency, formatPercent } from "@/lib/utils";
 import { Logo } from "@/components/shared/logo";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 
 export function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
+  const summary = getScheduleSummary();
+  const pulse = getShiftPulse();
+  const revenue = getRevenueForecast();
+
+  const sidebarStats = [
+    { label: "Hoje", value: String(todayAppointments.length) },
+    { label: "Ocupação", value: formatPercent(summary.occupancyRate * 100) },
+    { label: "Atrasos", value: String(pulse.late.length) }
+  ];
 
   return (
     <div className="min-h-screen bg-background">
@@ -23,18 +35,15 @@ export function AppShell({ children }: { children: ReactNode }) {
           </div>
 
           <div className="mb-5 grid grid-cols-3 gap-2">
-            <div className="rounded-[20px] border border-white/8 bg-white/[0.03] p-3">
-              <p className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground">Hoje</p>
-              <p className="mt-2 text-lg font-semibold">26</p>
-            </div>
-            <div className="rounded-[20px] border border-white/8 bg-white/[0.03] p-3">
-              <p className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground">LTV</p>
-              <p className="mt-2 text-lg font-semibold">136</p>
-            </div>
-            <div className="rounded-[20px] border border-white/8 bg-white/[0.03] p-3">
-              <p className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground">No-show</p>
-              <p className="mt-2 text-lg font-semibold">3%</p>
-            </div>
+            {sidebarStats.map((stat) => (
+              <div
+                key={stat.label}
+                className="rounded-[20px] border border-white/8 bg-white/[0.03] p-3 transition-colors hover:border-primary/25"
+              >
+                <p className="text-[10px] uppercase leading-3 tracking-[0.18em] text-muted-foreground">{stat.label}</p>
+                <p className="mt-2 text-lg font-semibold tabular-nums">{stat.value}</p>
+              </div>
+            ))}
           </div>
 
           <nav className="space-y-1.5">
@@ -46,15 +55,21 @@ export function AppShell({ children }: { children: ReactNode }) {
                 <Link
                   key={item.href}
                   href={item.href}
+                  aria-current={active ? "page" : undefined}
                   className={cn(
-                    "flex items-center gap-3 rounded-2xl border px-4 py-3 text-sm transition-all",
-                    active
-                      ? "border-primary/20 bg-primary/12 text-foreground shadow-line"
-                      : "border-transparent text-muted-foreground hover:bg-white/[0.04] hover:text-foreground"
+                    "relative flex items-center gap-3 rounded-2xl px-4 py-3 text-sm transition-colors",
+                    active ? "text-foreground" : "text-muted-foreground hover:bg-white/[0.04] hover:text-foreground"
                   )}
                 >
-                  {Icon ? <Icon className="h-4 w-4" /> : null}
-                  <span>{item.label}</span>
+                  {active ? (
+                    <motion.span
+                      layoutId="nav-ativo"
+                      transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                      className="absolute inset-0 rounded-2xl border border-primary/20 bg-primary/12 shadow-line"
+                    />
+                  ) : null}
+                  {Icon ? <Icon className="relative h-4 w-4" /> : null}
+                  <span className="relative">{item.label}</span>
                 </Link>
               );
             })}
@@ -65,15 +80,19 @@ export function AppShell({ children }: { children: ReactNode }) {
               <p className="text-xs uppercase tracking-[0.2em] text-primary">Leitura do turno</p>
               <Sparkles className="h-4 w-4 text-primary" />
             </div>
-            <p className="mt-3 text-base font-semibold">18 cortes confirmados e 3 encaixes possíveis</p>
+            <p className="mt-3 text-base font-semibold">
+              {formatCompactCurrency(revenue.total)} previstos com {summary.chairsInUse} de {summary.chairs} cadeiras em uso
+            </p>
             <p className="mt-2 text-sm leading-6 text-muted-foreground">
-              Sexta segue como o pico de margem. Vale abrir um slot às 17:20 para capturar demanda de última hora.
+              {pulse.late.length > 0
+                ? `${pulse.late[0].client} está atrasado desde as ${pulse.late[0].time}. Ajuste os encaixes de ${pulse.late[0].room} antes de abrir novos horários.`
+                : "Turno sem atrasos. Boa janela para abrir encaixe de última hora."}
             </p>
           </div>
         </aside>
 
-        <div className="flex min-h-screen flex-col gap-4">
-          <header className="surface rounded-[24px] px-4 py-4 sm:px-5">
+        <div className="flex min-h-screen min-w-0 flex-col gap-4">
+          <header className="surface min-w-0 rounded-[24px] px-4 py-4 sm:px-5">
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-3">
                 <div className="lg:hidden">
@@ -135,7 +154,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             </div>
           </header>
 
-          <main className="flex-1">{children}</main>
+          <main className="min-w-0 flex-1">{children}</main>
         </div>
       </div>
     </div>

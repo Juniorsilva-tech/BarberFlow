@@ -2,11 +2,18 @@ import type { HTMLAttributes } from "react";
 
 import { cn } from "@/lib/utils";
 
-export function Card({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
+type CardProps = HTMLAttributes<HTMLDivElement> & {
+  /** Aplica realce e elevação no hover. Use em cards clicáveis ou de vitrine. */
+  interactive?: boolean;
+};
+
+export function Card({ className, interactive, ...props }: CardProps) {
   return (
     <div
       className={cn(
-        "surface rounded-[28px] shadow-panel shadow-black/20 transition-colors duration-200",
+        "surface min-w-0 rounded-[28px] shadow-panel shadow-black/20 transition-all duration-300 ease-out",
+        interactive &&
+          "hover:-translate-y-1 hover:border-primary/25 hover:bg-white/[0.06] hover:shadow-[0_32px_90px_rgba(0,0,0,0.38)] motion-reduce:transform-none motion-reduce:transition-none",
         className
       )}
       {...props}

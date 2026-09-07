@@ -61,3 +61,62 @@
     background-size: 40px 40px;
   }
 }
+
+@layer components {
+  /* Brilho suave que se desloca atrás do hero. Puro CSS, sem custo de JS. */
+  .aurora {
+    position: absolute;
+    inset: -30% -10% auto -10%;
+    height: 70vh;
+    pointer-events: none;
+    background:
+      radial-gradient(38% 46% at 22% 32%, rgba(184, 149, 93, 0.22), transparent 68%),
+      radial-gradient(34% 40% at 76% 24%, rgba(217, 195, 160, 0.14), transparent 70%);
+    filter: blur(12px);
+    animation: aurora-drift 18s ease-in-out infinite alternate;
+  }
+
+  .card-sheen {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card-sheen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent 38%, rgba(255, 255, 255, 0.06) 50%, transparent 62%);
+    transform: translateX(-120%);
+    transition: transform 0.7s ease-out;
+    pointer-events: none;
+  }
+
+  .card-sheen:hover::after {
+    transform: translateX(120%);
+  }
+}
+
+@keyframes aurora-drift {
+  from {
+    transform: translate3d(-3%, 0, 0) scale(1);
+    opacity: 0.85;
+  }
+  to {
+    transform: translate3d(4%, 2%, 0) scale(1.08);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora {
+    animation: none;
+  }
+
+  .card-sheen::after {
+    display: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}

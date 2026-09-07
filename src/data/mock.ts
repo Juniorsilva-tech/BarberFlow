@@ -26,19 +26,22 @@ export const platformFeatures: Feature[] = [
     eyebrow: "Operação",
     title: "Agenda viva, sem ruído operacional",
     description:
-      "Confirmações, encaixes e disponibilidade em uma leitura rápida para manter a casa cheia sem perder ritmo."
+      "Confirmações, encaixes e disponibilidade em uma leitura rápida para manter a casa cheia sem perder ritmo.",
+    proof: "encaixe validado contra barbeiro e cadeira"
   },
   {
     eyebrow: "Relacionamento",
     title: "Clientes recorrentes tratados como ativo",
     description:
-      "Histórico, ticket, preferências e frequência organizados para elevar retenção e aumentar upsell de forma natural."
+      "Histórico, ticket, preferências e frequência organizados para elevar retenção e aumentar upsell de forma natural.",
+    proof: "ficha do cliente com LTV e última visita"
   },
   {
     eyebrow: "Inteligência",
     title: "Métricas que orientam decisão",
     description:
-      "Faturamento, serviço mais rentável, barbeiro com maior recorrência e fluxo diário prontos para ação."
+      "Faturamento, serviço mais rentável, barbeiro com maior recorrência e fluxo diário prontos para ação.",
+    proof: "ocupação calculada a partir da agenda real"
   }
 ];
 
@@ -163,12 +166,6 @@ export const metrics: MetricCard[] = [
     value: "R$ 48.200",
     delta: "+14%",
     detail: "comparado aos últimos 30 dias"
-  },
-  {
-    title: "Ticket médio",
-    value: "R$ 128",
-    delta: "+9%",
-    detail: "combos de assinatura puxando margem"
   },
   {
     title: "Retenção de clientes",

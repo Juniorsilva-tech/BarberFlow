@@ -12,7 +12,7 @@ import {
   getRoomsInUse,
   validateBooking
 } from "@/domain/scheduling";
-import { formatPercent } from "@/lib/utils";
+import { formatCurrency, formatPercent } from "@/lib/utils";
 import type { Appointment, MetricCard } from "@/types";
 
 /** Cadeiras instaladas na unidade. */
@@ -32,6 +32,98 @@ export function toScheduledSlots(appointments: Appointment[]): ScheduledSlot[] {
 
 export function getServiceDuration(serviceName: string): number {
   return services.find((service) => service.name === serviceName)?.durationMinutes ?? 30;
+}
+
+export function getServicePrice(serviceName: string): number {
+  return services.find((service) => service.name === serviceName)?.price ?? 0;
+}
+
+/** Receita prevista e ticket médio do dia, somando o preço de cada serviço agendado. */
+export function getRevenueForecast(appointments: Appointment[] = todayAppointments) {
+  const total = appointments.reduce((sum, appointment) => sum + getServicePrice(appointment.service), 0);
+
+  return {
+    total,
+    averageTicket: appointments.length > 0 ? Math.round(total / appointments.length) : 0
+  };
+}
+
+export type ServiceRankingRow = {
+  service: string;
+  count: number;
+  revenue: number;
+  share: number;
+};
+
+/** Serviços do dia ordenados por receita, com participação no faturamento. */
+export function getServiceRanking(appointments: Appointment[] = todayAppointments): ServiceRankingRow[] {
+  const totals = new Map<string, { count: number; revenue: number }>();
+
+  for (const appointment of appointments) {
+    const current = totals.get(appointment.service) ?? { count: 0, revenue: 0 };
+
+    totals.set(appointment.service, {
+      count: current.count + 1,
+      revenue: current.revenue + getServicePrice(appointment.service)
+    });
+  }
+
+  const total = [...totals.values()].reduce((sum, item) => sum + item.revenue, 0);
+
+  return [...totals.entries()]
+    .map(([service, item]) => ({
+      service,
+      count: item.count,
+      revenue: item.revenue,
+      share: total > 0 ? item.revenue / total : 0
+    }))
+    .sort((a, b) => b.revenue - a.revenue);
+}
+
+export type BarberRankingRow = {
+  name: string;
+  count: number;
+  revenue: number;
+  minutes: number;
+  averageTicket: number;
+};
+
+/** Barbeiros do dia ordenados por receita gerada no turno. */
+export function getBarberRanking(appointments: Appointment[] = todayAppointments): BarberRankingRow[] {
+  const totals = new Map<string, { count: number; revenue: number; minutes: number }>();
+
+  for (const appointment of appointments) {
+    const current = totals.get(appointment.barber) ?? { count: 0, revenue: 0, minutes: 0 };
+
+    totals.set(appointment.barber, {
+      count: current.count + 1,
+      revenue: current.revenue + getServicePrice(appointment.service),
+      minutes: current.minutes + getServiceDuration(appointment.service)
+    });
+  }
+
+  return [...totals.entries()]
+    .map(([name, item]) => ({
+      name,
+      count: item.count,
+      revenue: item.revenue,
+      minutes: item.minutes,
+      averageTicket: item.count > 0 ? Math.round(item.revenue / item.count) : 0
+    }))
+    .sort((a, b) => b.revenue - a.revenue);
+}
+
+/** Contagem de atendimentos por status, para leitura de turno. */
+export function getShiftPulse(appointments: Appointment[] = todayAppointments) {
+  const byStatus = (status: Appointment["status"]) =>
+    appointments.filter((appointment) => appointment.status === status);
+
+  return {
+    inService: byStatus("Em atendimento").length,
+    arriving: byStatus("Chegando").length,
+    late: byStatus("Atrasado"),
+    confirmed: byStatus("Confirmado").length
+  };
 }
 
 export function getBarbers(appointments: Appointment[] = todayAppointments): string[] {
@@ -122,5 +214,14 @@ export function getMetricCards(appointments: Appointment[] = todayAppointments):
     detail: `${appointments.length} atendimentos entre ${businessHours.opensAt} e ${businessHours.closesAt}`
   };
 
-  return [metrics[0], occupancy, ...metrics.slice(1)];
+  const revenue = getRevenueForecast(appointments);
+
+  const averageTicket: MetricCard = {
+    title: "Ticket médio do dia",
+    value: formatCurrency(revenue.averageTicket),
+    delta: formatCurrency(revenue.total),
+    detail: "receita prevista dividida pelos atendimentos de hoje"
+  };
+
+  return [metrics[0], occupancy, averageTicket, ...metrics.slice(1)];
 }

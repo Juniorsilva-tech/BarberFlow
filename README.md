@@ -21,7 +21,7 @@ O BarberFlow é um projeto front-end construído com **Next.js**, **TypeScript**
 - Hero comercial com CTA
 - Seções de serviços, barbeiros, galeria, depoimentos, preços e FAQ
 - Formulário com validação e estados de envio
-- Layout responsivo para desktop e mobile
+- Layout responsivo para desktop e mobile, com menu mobile próprio
 - Motion sutil com foco em leitura e usabilidade
 
 ### Dashboard
@@ -33,6 +33,7 @@ O BarberFlow é um projeto front-end construído com **Next.js**, **TypeScript**
 - Clientes com busca, filtros e visualização mobile em cards
 - Serviços com categoria, duração, preço e status
 - Gráficos e cards de operação
+- Carga por barbeiro, ranking de serviços e ritmo do turno calculados da agenda
 - Loading states e estados vazios
 
 ### Regras de agendamento
@@ -105,6 +106,8 @@ A divisão por `features` deixa o projeto mais fácil de manter e evoluir. A ide
 - **React Hook Form + Zod** para preparar formulários com validação mais organizada.
 - **Tailwind CSS** para produtividade visual e consistência de espaçamento.
 - **Framer Motion** usado com moderação, sem transformar animação no centro da aplicação.
+  Toda animação respeita `prefers-reduced-motion`: quem desativa movimento no
+  sistema recebe a interface estática, sem perder informação.
 - **Camada de dados simulados** centralizada para facilitar futura troca por Supabase/API.
 - **Regras de negócio isoladas em `domain/`**, sem React: dá para testar sem
   renderizar componente e trocar mock por API sem reescrever a lógica.
